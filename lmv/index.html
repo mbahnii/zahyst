@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Людино-машинна взаємодія: ЛР1–ЛР8</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --ink:#1d2433; --muted:#5d667a; --line:#e3e6ee;
+  --brand:#2f5bea; --brand-d:#2347c0; --brand-l:#e8eeff; --ok:#1c7c4d; --ok-l:#e4f5ec;
+  --warn:#9a6700; --warn-l:#fff4d6; --bad:#b3261e; --bad-l:#fde8e6;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --side:272px; --top:60px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden}
+button{font:inherit;color:inherit}
+a{color:var(--brand)}
+
+/* верхняя панель */
+.top{position:fixed;inset:0 0 auto 0;height:var(--top);background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 16px;z-index:30}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;position:relative;flex:none}
+.burger span,.burger span::before,.burger span::after{position:absolute;left:10px;width:18px;height:2px;background:var(--ink);border-radius:2px;content:"";transition:transform .25s ease,opacity .2s ease}
+.burger span{top:18px}.burger span::before{top:-6px;left:0}.burger span::after{top:6px;left:0}
+body.nav-open .burger span{background:transparent}
+body.nav-open .burger span::before{transform:translateY(6px) rotate(45deg)}
+body.nav-open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+.brand{font-weight:700;font-size:17px;white-space:nowrap;letter-spacing:.1px}
+.brand small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.search{position:relative;flex:1;max-width:520px;margin-left:auto}
+.search input{width:100%;height:42px;border:1px solid var(--line);border-radius:12px;padding:0 40px 0 14px;font:inherit;background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+.search input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-l)}
+.search .clear{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:transparent;border-radius:8px;cursor:pointer;color:var(--muted);opacity:0;pointer-events:none;transition:opacity .2s}
+.search.has .clear{opacity:1;pointer-events:auto}
+.results{position:absolute;left:0;right:0;top:48px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(20,30,60,.16);
+  max-height:min(70vh,520px);overflow:auto;opacity:0;transform:translateY(-6px);pointer-events:none;visibility:hidden;transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.results.show{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.res{display:block;width:100%;text-align:left;border:0;background:#fff;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.res:hover,.res:focus{background:var(--brand-l);outline:none}
+.res .where{font-size:12px;color:var(--brand-d);font-weight:600;margin-bottom:2px}
+.res .snip{font-size:14px;line-height:1.45;color:var(--ink)}
+.results .none{padding:14px;color:var(--muted)}
+.results .head{padding:8px 14px;font-size:12px;color:var(--muted);background:#fafbfe;position:sticky;top:0;border-bottom:1px solid var(--line)}
+mark{background:#ffe27a;color:inherit;border-radius:3px;padding:0 1px}
+
+/* боковая навигация */
+.side{position:fixed;top:var(--top);bottom:0;left:0;width:var(--side);background:#fff;border-right:1px solid var(--line);overflow-y:auto;padding:12px 10px 28px;z-index:25;transition:transform .28s ease}
+.nav-group{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:700;padding:14px 10px 6px}
+.nav-item{display:block;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink);transition:background .18s,color .18s}
+.nav-item:hover{background:#f0f3fa}
+.nav-item .nl{font-weight:600;display:block;font-size:15px}
+.nav-item .ns{display:block;font-size:12.5px;color:var(--muted);line-height:1.3}
+.nav-item.active{background:var(--brand-l);color:var(--brand-d)}
+.nav-item.active .ns{color:#4a62b8}
+.scrim{position:fixed;inset:var(--top) 0 0 0;background:rgba(20,28,50,.35);opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:24}
+
+/* основное */
+main{margin-left:var(--side);padding:calc(var(--top) + 24px) 28px 80px;min-height:100vh}
+.wrap{max-width:900px;margin:0 auto}
+.page{animation:fade .32s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-block;background:var(--brand);color:#fff;font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px;margin-bottom:6px}
+h1{font-size:30px;line-height:1.2;margin:4px 0 16px;letter-spacing:-.2px}
+h3{font-size:20px;margin:30px 0 8px}
+h4{font-size:16px;margin:18px 0 6px}
+p{margin:.55em 0}
+.muted{color:var(--muted)}
+ul,ol{padding-left:1.3em;margin:.5em 0}
+li{margin:.35em 0}
+.page li::marker{color:var(--brand)}
+b{font-weight:650}
+.note{background:var(--brand-l);border:1px solid #cfd9ff;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:15px}
+.note.meta p{margin:.2em 0}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;font:13.5px/1.5 var(--mono);white-space:pre}
+
+/* вкладки */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 12px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;cursor:pointer;font-size:14.5px;white-space:nowrap;transition:background .18s,color .18s,border-color .18s,box-shadow .18s}
+.tab:hover{border-color:#b9c6f5}
+.tab.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(47,91,234,.28)}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 22px 22px;box-shadow:0 1px 2px rgba(20,30,60,.04)}
+.panel.active{display:block;animation:fade .28s ease both}
+.panel>h3:first-child{margin-top:16px}
+
+/* вопросы и ответы */
+.qa-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 4px}
+.btn{border:1px solid var(--brand);color:var(--brand-d);background:#fff;border-radius:10px;padding:7px 14px;cursor:pointer;transition:background .18s,color .18s}
+.btn:hover{background:var(--brand-l)}
+.qa{border:1px solid var(--line);border-radius:12px;margin:9px 0;background:#fff;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.qa.open{border-color:#b9c6f5;box-shadow:0 4px 14px rgba(47,91,234,.08)}
+.q{display:flex;width:100%;gap:12px;align-items:flex-start;justify-content:space-between;text-align:left;border:0;background:transparent;padding:12px 14px;cursor:pointer;font-weight:600}
+.q:hover{background:#f7f9ff}
+.chev{flex:none;width:10px;height:10px;margin-top:8px;border-right:2px solid var(--brand);border-bottom:2px solid var(--brand);transform:rotate(45deg);transition:transform .25s ease}
+.qa.open .chev{transform:rotate(-135deg);margin-top:11px}
+.a-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.qa.open .a-wrap{grid-template-rows:1fr}
+.a-in{overflow:hidden;min-height:0}
+.a-text{margin:0;padding:2px 16px 14px 14px;color:#2b3550;opacity:0;transition:opacity .25s ease}
+.qa.open .a-text{opacity:1}
+
+/* команды */
+.cmd{border:1px solid var(--line);border-radius:14px;margin:14px 0;padding:12px 14px 14px;background:#fff}
+.cmd-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.cmd-head h4{margin:0;font-size:16px}
+.cmd-desc{margin:.3em 0 .6em;color:#3a4560;font-size:15px}
+.badge{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:normal}
+.badge.ok{background:var(--ok-l);color:var(--ok)}
+.badge.build,.badge.path{background:var(--warn-l);color:var(--warn)}
+.badge.no{background:var(--bad-l);color:var(--bad)}
+.code-box{position:relative}
+pre.code{margin:0;background:#12182b;color:#e8ecf8;border-radius:10px;padding:12px 90px 12px 14px;overflow-x:auto;font:13px/1.55 var(--mono);white-space:pre}
+.copy{position:absolute;top:7px;right:7px;border:1px solid #3a4468;background:#1d2540;color:#dfe6ff;border-radius:8px;padding:4px 10px;font-size:12.5px;cursor:pointer;transition:background .2s,border-color .2s}
+.copy:hover{background:#2a3560}
+.copy.done{background:#1f6a45;border-color:#2c8c5d;color:#fff}
+
+.flash{animation:flash 1.8s ease}
+@keyframes flash{0%,40%{background:#fff0b3}100%{background:transparent}}
+.page[hidden]{display:none}
+
+@media (max-width:900px){
+  :root{--side:min(84vw,300px)}
+  .burger{display:block}
+  .side{transform:translateX(-102%);box-shadow:none}
+  body.nav-open .side{transform:none;box-shadow:12px 0 40px rgba(20,28,60,.25)}
+  body.nav-open .scrim{opacity:1;pointer-events:auto}
+  main{margin-left:0;padding:calc(var(--top) + 14px) 14px 60px}
+  h1{font-size:25px}
+  .panel{padding:4px 14px 16px;border-radius:14px}
+  .brand small{display:none}
+  .brand{font-size:15px}
+  .tab{padding:6px 12px;font-size:14px}
+}
+@media (max-width:520px){
+  .brand{display:none}
+  .top{padding:0 10px}
+  pre.code{padding-right:14px;padding-top:40px}
+  .copy{top:6px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lang{flex:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-decoration:none;font-weight:600;color:var(--brand-d);background:#fff}.lang:hover{background:var(--brand-l)}</style>
+</head>
+<body>
+<header class="top">
+  <button class="burger" id="burger" type="button" aria-label="Меню"><span></span></button>
+  <div class="brand">Людино-машинна взаємодія: ЛР1–ЛР8<small>Багній М.С., ПІ-231</small></div>
+  <div class="search" id="searchBox">
+    <input id="q" type="search" placeholder="Поиск по всему тексту..." autocomplete="off" aria-label="Search">
+    <button class="clear" id="clr" type="button" aria-label="Clear">✕</button>
+    <div class="results" id="results" role="listbox"></div>
+  </div>
+  <a class="lang" href="uk.html">УКР</a>
+</header>
+<nav class="side" id="side" aria-label="Навигация">
+<div class="nav-group">Загальне</div>
+<a href="#overview" class="nav-item" data-page="overview"><span class="nl">Загальна картина</span><span class="ns"></span></a>
+<a href="#open" class="nav-item" data-page="open"><span class="nl">Як відкрити термінал</span><span class="ns"></span></a>
+<div class="nav-group">Лабораторні роботи</div>
+<a href="#lr1" class="nav-item" data-page="lr1"><span class="nl">ЛР1</span><span class="ns">JavaScript: розгалуження, цикли, масиви</span></a>
+<a href="#lr2" class="nav-item" data-page="lr2"><span class="nl">ЛР2</span><span class="ns">JavaScript: ООП і класи</span></a>
+<a href="#lr3" class="nav-item" data-page="lr3"><span class="nl">ЛР3</span><span class="ns">TypeScript</span></a>
+<a href="#lr4" class="nav-item" data-page="lr4"><span class="nl">ЛР4</span><span class="ns">Парсер веб-сторінок</span></a>
+<a href="#lr5" class="nav-item" data-page="lr5"><span class="nl">ЛР5</span><span class="ns">Telegram-бот: конвертер одиниць</span></a>
+<a href="#lr6" class="nav-item" data-page="lr6"><span class="nl">ЛР6</span><span class="ns">React: компоненти, state і props</span></a>
+<a href="#lr7" class="nav-item" data-page="lr7"><span class="nl">ЛР7</span><span class="ns">React: стилі за макетом Figma</span></a>
+<a href="#lr8" class="nav-item" data-page="lr8"><span class="nl">ЛР8</span><span class="ns">REST API ломбарду</span></a>
+<div class="nav-group">Допомога</div>
+<a href="#faq" class="nav-item" data-page="faq"><span class="nl">Часті питання</span><span class="ns"></span></a>
+<a href="#trouble" class="nav-item" data-page="trouble"><span class="nl">Якщо не запускається</span><span class="ns"></span></a>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main><div class="wrap" id="wrap">
+<section class="page" id="p-overview" data-page="overview" hidden><h1 class="s">Загальна картина</h1><div class="panel active" data-tab="main"><p class="s">Студент: Багній М.С., ПІ-231. Предмет: «Людино-машинна взаємодія». Вариант 2.</p><p class="s">Сайт — шпаргалка для защиты. Каждая лабораторная работа ЛР1–ЛР8 описана на отдельной странице: о чём работа, как устроен код, ключевые понятия, что показать преподавателю, вопросы с ответами и команды запуска. Слева меню, сверху поиск по всему тексту.</p><p class="s">Несмотря на название предмета, вся практика — это JavaScript: Node.js, TypeScript, парсер, Telegram-бот, React и REST API.</p><h3 class="s">Как связаны работы</h3><pre class="diagram s">  ЛР1  Node.js: файлы, ввод, циклы, массивы, регулярки (6 задач)
+   |
+  ЛР2  Объекты и классы: ES5 (конструкторы) и ES6 (классы), книги и библиотека
+   |
+  ЛР3  Те же программы на TypeScript: типы, интерфейсы, generic
+   |
+  ЛР4  Парсер сайта (axios, cheerio) + запуск по расписанию (cron)
+   |
+  ЛР5  Telegram-бот: конвертер единиц (node-telegram-bot-api)
+   |
+  ЛР6  React: компоненты, state, props, форма регистрации
+   |
+  ЛР7  React: шапка по макету Figma, слайдер
+   |
+  ЛР8  REST API ломбарда: Express, MongoDB, JWT</pre></div></section>
+<section class="page" id="p-open" data-page="open" hidden><h1 class="s">Як відкрити термінал і запустити</h1><div class="panel active" data-tab="main"><h3 class="s">Открыть терминал</h3><p class="s">Нажмите Cmd+Пробел, введите «Терминал» и откройте. Все команды этого сайта копируются кнопкой «Копировать» и вставляются в терминал.</p><h3 class="s">Папка с работами</h3><p class="s">Команды начинаются с перехода в папку Labs предмета. Если папка лежит в другом месте, поправьте путь после «cd».</p><h3 class="s">Нужные программы</h3><p class="s">Node.js и npm (проверка: «node -v» и «npm -v»). Для ЛР8 ещё нужна MongoDB (команда «mongod»). Для ЛР5 нужен файл .env с токеном бота.</p></div></section>
+<section class="page" id="p-lr1" data-page="lr1" hidden><div class="eyebrow">ЛР1</div><h1 class="s">JavaScript: розгалуження, цикли, масиви</h1><p class="muted s">Node.js, файли, readline, регулярні вирази</p><div class="tabs" role="tablist">
+<button class="tab active" type="button" data-tab="about" role="tab">Про що</button>
+<button class="tab" type="button" data-tab="how" role="tab">Як влаштовано</button>
+<button class="tab" type="button" data-tab="terms" role="tab">Ключові поняття</button>
+<button class="tab" type="button" data-tab="show" role="tab">Що показати</button>
+<button class="tab" type="button" data-tab="ask" role="tab">Питання</button>
+<button class="tab" type="button" data-tab="cmd" role="tab">Команди</button>
+</div>
+<div class="panel active" data-tab="about" role="tabpanel"><div class="note meta"><p class="s">Отчёт: Labs/ЛМВ_LR01/ЛМВ_Bahnii_LR01_Report. Код: Labs/ЛМВ_LR01/lesson (lw1.js, input.js, zavd1.js … zavd6.js). Вариант 2.</p></div><p class="s">Первая работа — знакомство с Node.js. Сначала вы создаёте проект командой «npm init», запускаете программу через «node» и работаете с файлами, параметрами запуска и вводом с клавиатуры. Потом решаете шесть задач варианта 2.</p><p class="s">Все задачи — обычные программы без сайта: запустил в терминале, увидел ответ. Вводимые ответы читаются через «readline» (вспомогательный файл input.js).</p></div>
+<div class="panel" data-tab="how" role="tabpanel"><ul><li class="s"><b>lw1.js</b> — точка входа (она указана в package.json). Печатает «Hello World», пишет строку в hello.txt, пишет объект в student.json и читает его назад. Параметры запуска берёт из «process.argv», имя и группу спрашивает через readline.</li><li class="s"><b>input.js</b> — маленькая обёртка над «readline»: функция ask задаёт вопрос и ждёт ответ, finish закрывает ввод.</li><li class="s"><b>Задание 1 (zavd1.js)</b> — точка и круг: считаем расстояние от центра до точки и сравниваем с радиусом (меньше — внутри, равно — на окружности, больше — снаружи).</li><li class="s"><b>Задание 2 (zavd2.js)</b> — числа от 1 до 500 с суммой цифр 10. Сумма считается отдельной функцией: берём «n % 10» и делим «n» на 10 в цикле.</li><li class="s"><b>Задание 3 (zavd3.js)</b> — слова с одинаковой первой и последней буквой: текст делится регулярным выражением, потом фильтр (слово длиннее одной буквы, первая и последняя совпадают без учёта регистра).</li><li class="s"><b>Задание 4 (zavd4.js)</b> — самая длинная возрастающая последовательность в массиве из 20 случайных чисел: один проход, запоминаем начало текущего куска.</li><li class="s"><b>Задание 5 (zavd5.js)</b> — две случайные матрицы A и B; в матрице C каждая строка заполнена разностью максимума и минимума по этой строке из A и B.</li><li class="s"><b>Задание 6 (zavd6.js)</b> — проверка email-адресов регулярным выражением; для каждого пишет «валідна» или нет, в конце — все ли правильные.</li></ul></div>
+<div class="panel" data-tab="terms" role="tabpanel"><ul><li class="s"><b>Node.js</b> — среда, которая запускает JavaScript вне браузера, прямо в терминале.</li><li class="s"><b>npm</b> — менеджер пакетов; «npm init» создаёт package.json — паспорт проекта (имя, точка входа, зависимости).</li><li class="s"><b>process.argv</b> — массив параметров запуска; первые два элемента — путь к node и к файлу, свои параметры начинаются с индекса 2.</li><li class="s"><b>readline</b> — встроенный модуль для чтения строк, которые вводит пользователь.</li><li class="s"><b>fs</b> — встроенный модуль работы с файлами: writeFileSync пишет, readFileSync читает.</li><li class="s"><b>JSON</b> — текстовый формат данных; JSON.stringify превращает объект в строку, JSON.parse обратно.</li><li class="s"><b>Регулярное выражение</b> — шаблон для поиска и проверки текста (слова, email).</li></ul></div>
+<div class="panel" data-tab="show" role="tabpanel"><ol><li class="s">Откройте терминал в папке lesson и запустите «node lw1.js»: видно «Hello World», файлы hello.txt и student.json, вопросы про имя и группу.</li><li class="s">Запустите «node lw1.js Імя Група 4»: параметры попадут в args.json.</li><li class="s">Запустите по очереди zavd1.js … zavd6.js и покажите результат каждой задачи.</li><li class="s">Откройте zavd2.js и объясните функцию суммы цифр. Откройте zavd3.js и объясните регулярное выражение.</li></ol></div>
+<div class="panel" data-tab="ask" role="tabpanel"><div class="qa-bar"><span class="muted">Вопросов: 8. Нажмите на вопрос, чтобы увидеть ответ.</span><button class="btn all-answers" type="button" data-state="hidden">Показать все ответы</button></div><div class="qa-list">
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке Node.js і навіщо він потрібен?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Это среда выполнения JavaScript вне браузера. Нужна, чтобы писать программы для терминала, серверы, парсеры, боты.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що робить команда npm init?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Создаёт файл package.json с описанием проекта: имя, версия, точка входа, скрипты и список установленных пакетов.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як передати параметри під час запуску програми?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">После имени файла: «node lw1.js Михайло ПІ-231 4». В коде они лежат в «process.argv.slice(2)».</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як прочитати введення користувача?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Через модуль «readline»: создаём интерфейс и вызываем вопрос; ответ приходит в колбэк. В работе это завёрнуто в функцию ask, которая возвращает промис.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як записати і прочитати JSON-файл?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Записать: «fs.writeFileSync(файл, JSON.stringify(объект))». Прочитать: «JSON.parse(fs.readFileSync(файл, &#x27;utf8&#x27;))».</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як порахувати суму цифр числа?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">В цикле: добавляем «n % 10» (последняя цифра) и делаем «n = Math.floor(n / 10)», пока n больше нуля.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як перевірити email регулярним виразом?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Шаблон проверяет: что-то без пробелов и «@», потом «@», потом домен, точку и окончание из букв. Метод test возвращает true или false.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Яка різниця між let, const і var?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">const — значение не переприсваивается, let — переменная видна только в своём блоке, var — старый способ с областью видимости на всю функцию.</p></div></div></div>
+</div></div>
+<div class="panel" data-tab="cmd" role="tabpanel"><div class="note"><p class="s">Команды копируются кнопкой и вставляются в терминал. Пути с пробелами и кириллицей уже в кавычках, не убирайте их.</p></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Запустить основную программу</h4></div><p class="cmd-desc s">Печатает Hello World, пишет и читает файлы, спрашивает имя и группу.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR01/lesson &amp;&amp; node lw1.js</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Запустить с параметрами</h4></div><p class="cmd-desc s">Параметры запуска записываются в args.json.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR01/lesson &amp;&amp; node lw1.js Михайло ПІ-231 4</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Запустить задание 2</h4></div><p class="cmd-desc s">Числа от 1 до 500 с суммой цифр 10.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR01/lesson &amp;&amp; node zavd2.js</code></pre></div></div></div>
+</section>
+<section class="page" id="p-lr2" data-page="lr2" hidden><div class="eyebrow">ЛР2</div><h1 class="s">JavaScript: ООП і класи</h1><p class="muted s">ES5 конструктори та ES6 класи</p><div class="tabs" role="tablist">
+<button class="tab active" type="button" data-tab="about" role="tab">Про що</button>
+<button class="tab" type="button" data-tab="how" role="tab">Як влаштовано</button>
+<button class="tab" type="button" data-tab="terms" role="tab">Ключові поняття</button>
+<button class="tab" type="button" data-tab="show" role="tab">Що показати</button>
+<button class="tab" type="button" data-tab="ask" role="tab">Питання</button>
+<button class="tab" type="button" data-tab="cmd" role="tab">Команди</button>
+</div>
+<div class="panel active" data-tab="about" role="tabpanel"><div class="note meta"><p class="s">Отчёт: Labs/ЛМВ_LR02/ЛМВ_Bahnii_LR02_Report. Код: Labs/ЛМВ_LR02/lab2 (task1_es5.js, task2_es6.js, books.json, library.json).</p></div><p class="s">Вторая работа про объекты. Первое задание сделано старым способом (ES5): функции-конструкторы и «prototype». Второе — по-современному (ES6): классы с «constructor» и методами.</p><p class="s">Первая задача — «Книги»: список книг с сортировкой, поиском, группировкой по издательствам и сохранением в файл. Вторая — «Бібліотека» из пяти классов: автор, книга, читатель, выдача и сама библиотека.</p></div>
+<div class="panel" data-tab="how" role="tabpanel"><ul><li class="s"><b>Book (ES5)</b> — конструктор с полями: название, авторы, год, издательство, страницы. Метод toString лежит в Book.prototype.</li><li class="s"><b>BookList (ES5)</b> — хранит массив книг. Методы: add, sortBy(поле), findBy(поле, значение), groupByPublisher, save и load (файл books.json).</li><li class="s"><b>groupByPublisher</b> — сначала сортирует по году, потом складывает книги в объект, где ключ — название издательства; само поле издательства в книге уже не хранится.</li><li class="s"><b>Классы ES6</b>: Author, Book, Reader, Rental (прокат) и Library. Library хранит четыре списка и умеет выдавать и принимать книги.</li><li class="s"><b>giveBook</b> — проверяет, есть ли свободные экземпляры; если все на руках, возвращает null. Иначе создаёт запись проката.</li><li class="s"><b>Сохранение</b> — вся библиотека пишется в library.json и читается обратно.</li></ul></div>
+<div class="panel" data-tab="terms" role="tabpanel"><ul><li class="s"><b>Функция-конструктор</b> — обычная функция, которую вызывают с «new»; внутри «this» — создаваемый объект.</li><li class="s"><b>prototype</b> — общий объект, где лежат методы; все объекты, созданные конструктором, пользуются ими.</li><li class="s"><b>class</b> — удобная запись того же самого: constructor, методы, extends для наследования.</li><li class="s"><b>this</b> — текущий объект внутри метода.</li><li class="s"><b>Сортировка по полю</b> — метод sort с функцией сравнения; поле передаётся строкой.</li><li class="s"><b>Инкапсуляция</b> — данные и методы для них собраны в одном классе.</li></ul></div>
+<div class="panel" data-tab="show" role="tabpanel"><ol><li class="s">Запустите «node task1_es5.js»: видны книги, сортировка, поиск и группировка по издательствам.</li><li class="s">Откройте task1_es5.js и покажите конструктор Book и методы на prototype.</li><li class="s">Запустите «node task2_es6.js»: выдача и возврат книг, поиск, сохранение в library.json.</li><li class="s">Откройте task2_es6.js и покажите, как Library связывает Book, Reader и Rental.</li></ol></div>
+<div class="panel" data-tab="ask" role="tabpanel"><div class="qa-bar"><span class="muted">Вопросов: 7. Нажмите на вопрос, чтобы увидеть ответ.</span><button class="btn all-answers" type="button" data-state="hidden">Показать все ответы</button></div><div class="qa-list">
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чим ES5 відрізняється від ES6 у роботі з об’єктами?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">ES5: функция-конструктор и методы в prototype, переменные через var. ES6: ключевое слово class, constructor, let и const. Под капотом классы всё равно работают на прототипах.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке prototype?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Объект-шаблон. Если у объекта нет нужного метода, JavaScript ищет его в prototype конструктора. Так методы не копируются в каждый объект.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що робить оператор new?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Создаёт пустой объект, вызывает функцию-конструктор с этим объектом как this и возвращает его.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як працює сортування за довільним полем?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Метод sort получает функцию, которая сравнивает a[поле] и b[поле]. Название поля приходит параметром.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як у роботі зроблена видача книги?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Метод giveBook находит книгу и читателя, считает незакрытые прокаты этой книги и сравнивает с количеством экземпляров. Если места нет — null, иначе добавляется Rental.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як дані зберігаються у файл?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Объекты превращаются в JSON строкой и записываются через fs.writeFileSync; при чтении JSON.parse возвращает данные.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке згрупування за видавництвом?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Объект, где ключ — издательство, а значение — массив книг. Книги перед этим отсортированы по году.</p></div></div></div>
+</div></div>
+<div class="panel" data-tab="cmd" role="tabpanel"><div class="note"><p class="s">Команды копируются кнопкой и вставляются в терминал. Пути с пробелами и кириллицей уже в кавычках, не убирайте их.</p></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Книги (ES5)</h4></div><p class="cmd-desc s">Сортировка, поиск и группировка по издательствам.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR02/lab2 &amp;&amp; node task1_es5.js</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Библиотека (ES6)</h4></div><p class="cmd-desc s">Выдача, возврат, поиск и сохранение в library.json.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR02/lab2 &amp;&amp; node task2_es6.js</code></pre></div></div></div>
+</section>
+<section class="page" id="p-lr3" data-page="lr3" hidden><div class="eyebrow">ЛР3</div><h1 class="s">TypeScript</h1><p class="muted s">Типи, інтерфейси, класи, компіляція</p><div class="tabs" role="tablist">
+<button class="tab active" type="button" data-tab="about" role="tab">Про що</button>
+<button class="tab" type="button" data-tab="how" role="tab">Як влаштовано</button>
+<button class="tab" type="button" data-tab="terms" role="tab">Ключові поняття</button>
+<button class="tab" type="button" data-tab="show" role="tab">Що показати</button>
+<button class="tab" type="button" data-tab="ask" role="tab">Питання</button>
+<button class="tab" type="button" data-tab="cmd" role="tab">Команди</button>
+</div>
+<div class="panel active" data-tab="about" role="tabpanel"><div class="note meta"><p class="s">Отчёт: Labs/ЛМВ_LR03/ЛМВ_Bahnii_LR03_Report. Код: Labs/ЛМВ_LR03/lab3 (src — .ts, dist — результат компиляции, tsconfig.json).</p></div><p class="s">В третьей работе вы ставите компилятор «TypeScript» и переписываете задачи ЛР1 и ЛР2 с типами. Логика та же, но компилятор проверяет типы заранее.</p><p class="s">TypeScript не запускается напрямую: «tsc» превращает файлы из папки src в обычный JavaScript в папке dist, а потом их запускает node.</p></div>
+<div class="panel" data-tab="how" role="tabpanel"><ul><li class="s"><b>tsconfig.json</b> — настройки: исходники в src, результат в dist, строгая проверка типов («strict»).</li><li class="s"><b>first.ts</b> — пример из методички: функция сложения с типами и класс Author.</li><li class="s"><b>ЛР1 на TS</b> — переменным и параметрам добавлены типы, для данных студента сделан интерфейс Student, для матриц — тип Matrix.</li><li class="s"><b>task1.ts</b> — книги: интерфейс BookData, тип Omit убирает поле издательства из сгруппированных книг.</li><li class="s"><b>keyof</b> — поля для сортировки и поиска имеют тип keyof, поэтому нельзя указать несуществующее поле.</li><li class="s"><b>task2.ts</b> — библиотека; вспомогательный метод поиска по id сделан обобщённым (generic) и приватным.</li></ul></div>
+<div class="panel" data-tab="terms" role="tabpanel"><ul><li class="s"><b>TypeScript</b> — JavaScript с типами; после компиляции обычный JS.</li><li class="s"><b>tsc</b> — компилятор TypeScript.</li><li class="s"><b>interface</b> — описание формы объекта: какие поля и какого типа.</li><li class="s"><b>Omit&lt;T, K&gt;</b> — тип, который берёт T и убирает поле K.</li><li class="s"><b>keyof</b> — тип «одно из имён полей объекта».</li><li class="s"><b>Generic</b> — обобщённый тип: функция работает с разными типами, но проверка остаётся.</li><li class="s"><b>strict</b> — строгий режим: запрещает неявные any и пропущенные проверки.</li></ul></div>
+<div class="panel" data-tab="show" role="tabpanel"><ol><li class="s">Покажите tsconfig.json: откуда берутся файлы и куда складывается результат.</li><li class="s">Выполните «npx tsc»: в dist появляются .js файлы.</li><li class="s">Запустите «node dist/first.js» и «node dist/task1.js».</li><li class="s">Откройте task1.ts: покажите интерфейс BookData, Omit и keyof, объясните, что они запрещают.</li></ol></div>
+<div class="panel" data-tab="ask" role="tabpanel"><div class="qa-bar"><span class="muted">Вопросов: 7. Нажмите на вопрос, чтобы увидеть ответ.</span><button class="btn all-answers" type="button" data-state="hidden">Показать все ответы</button></div><div class="qa-list">
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке TypeScript і навіщо він потрібен?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Надстройка над JavaScript с проверкой типов на этапе компиляции. Ловит ошибки до запуска и помогает редактору подсказывать.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як запустити TypeScript-програму?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Скомпилировать «tsc», получить .js в dist, запустить «node dist/файл.js».</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке інтерфейс?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Описание структуры объекта. Объект должен иметь указанные поля нужных типов, иначе компилятор выдаст ошибку.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Навіщо потрібен Omit?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Чтобы взять существующий тип без одного поля. У нас — книги, сгруппированные по издательству, уже без поля издательства.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що дає keyof?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Параметр можно передать только из списка настоящих полей. Опечатка в названии поля не пройдёт компиляцию.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке generic?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Тип-параметр. Метод поиска по id работает и с книгами, и с читателями, но сохраняет тип результата.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чим відрізняється private від public?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">private доступен только внутри класса, public — снаружи. В TS это проверяется компилятором.</p></div></div></div>
+</div></div>
+<div class="panel" data-tab="cmd" role="tabpanel"><div class="note"><p class="s">Команды копируются кнопкой и вставляются в терминал. Пути с пробелами и кириллицей уже в кавычках, не убирайте их.</p></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Скомпилировать проект</h4></div><p class="cmd-desc s">Из src в dist по настройкам tsconfig.json.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR03/lab3 &amp;&amp; npx tsc</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Запустить книги</h4></div><p class="cmd-desc s">Результат компиляции task1.ts.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR03/lab3 &amp;&amp; node dist/task1.js</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Запустить библиотеку</h4></div><p class="cmd-desc s">Результат компиляции task2.ts.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR03/lab3 &amp;&amp; node dist/task2.js</code></pre></div></div></div>
+</section>
+<section class="page" id="p-lr4" data-page="lr4" hidden><div class="eyebrow">ЛР4</div><h1 class="s">Парсер веб-сторінок</h1><p class="muted s">axios, cheerio, node-cron</p><div class="tabs" role="tablist">
+<button class="tab active" type="button" data-tab="about" role="tab">Про що</button>
+<button class="tab" type="button" data-tab="how" role="tab">Як влаштовано</button>
+<button class="tab" type="button" data-tab="terms" role="tab">Ключові поняття</button>
+<button class="tab" type="button" data-tab="show" role="tab">Що показати</button>
+<button class="tab" type="button" data-tab="ask" role="tab">Питання</button>
+<button class="tab" type="button" data-tab="cmd" role="tab">Команди</button>
+</div>
+<div class="panel active" data-tab="about" role="tabpanel"><div class="note meta"><p class="s">Отчёт: Labs/ЛМВ_LR04/ЛМВ_Bahnii_LR04_Report. Код: Labs/ЛМВ_LR04/lesson (example.js, parser.js, cron.js, products.json). Вариант 2 — любой сайт с товарами.</p></div><p class="s">Парсер скачивает страницы сайта, находит в них нужные данные и сохраняет результат в JSON. Для варианта 2 выбран учебный магазин книг books.toscrape.com.</p><p class="s">Парсер идёт вложенно: сначала три категории, в каждой шесть товаров, потом страница каждого товара. Ещё есть файл cron.js, который обновляет данные по расписанию.</p></div>
+<div class="panel" data-tab="how" role="tabpanel"><ul><li class="s"><b>axios</b> скачивает страницу по ссылке (функция fetchHTML).</li><li class="s"><b>cheerio</b> позволяет искать элементы в HTML селекторами, как в jQuery.</li><li class="s"><b>example.js</b> — пример из методички: проходит по тегам h3 и берёт название и ссылку.</li><li class="s"><b>parser.js</b> — три категории, по шесть товаров, переход на страницу товара; с неё читаются название, цена, наличие, код UPC, описание и картинка.</li><li class="s"><b>products.json</b> — результат: массив объектов JSON.</li><li class="s"><b>cron.js</b> — «node-cron» запускает парсер каждую минуту; после второго запуска задача останавливается методом stop.</li></ul></div>
+<div class="panel" data-tab="terms" role="tabpanel"><ul><li class="s"><b>Парсинг</b> — автоматический разбор страницы и извлечение данных.</li><li class="s"><b>axios</b> — библиотека HTTP-запросов.</li><li class="s"><b>cheerio</b> — разбор HTML на сервере с селекторами.</li><li class="s"><b>Селектор</b> — запись вида «h3 a», которая указывает нужный элемент.</li><li class="s"><b>cron</b> — расписание запуска; «* * * * *» значит «каждую минуту».</li><li class="s"><b>async/await</b> — запись асинхронного кода по порядку, как обычного.</li></ul></div>
+<div class="panel" data-tab="show" role="tabpanel"><ol><li class="s">Запустите «node parser.js»: в консоли идёт загрузка категорий и товаров, создаётся products.json.</li><li class="s">Откройте products.json: видны 18 книг с полями.</li><li class="s">Запустите «node cron.js»: парсер срабатывает два раза с интервалом минута и останавливается.</li><li class="s">Покажите в parser.js вложенный цикл: категория → товар.</li></ol></div>
+<div class="panel" data-tab="ask" role="tabpanel"><div class="qa-bar"><span class="muted">Вопросов: 7. Нажмите на вопрос, чтобы увидеть ответ.</span><button class="btn all-answers" type="button" data-state="hidden">Показать все ответы</button></div><div class="qa-list">
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке парсер?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Программа, которая скачивает страницы и вытаскивает из них нужные данные в удобном виде.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Навіщо потрібні axios і cheerio?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">axios скачивает HTML, cheerio ищет в нём элементы по селекторам.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке вкладене завантаження?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Сначала загружаем список (категории), потом для каждого элемента загружаем его страницу (товар).</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як зберігаються результати?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Массив объектов превращается в JSON и пишется в products.json через fs.writeFileSync.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке node-cron і як записати розклад?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Библиотека запуска по расписанию. Пять полей: минута, час, день месяца, месяц, день недели. «* * * * *» — каждую минуту.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чому використано async/await?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Загрузка страниц идёт по сети и занимает время. await ждёт результат, не блокируя программу.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чому обрано books.toscrape.com?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Сайт создан специально для тренировки парсинга, поэтому его можно разбирать без ограничений.</p></div></div></div>
+</div></div>
+<div class="panel" data-tab="cmd" role="tabpanel"><div class="note"><p class="s">Команды копируются кнопкой и вставляются в терминал. Пути с пробелами и кириллицей уже в кавычках, не убирайте их.</p></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Запустить парсер</h4></div><p class="cmd-desc s">Собирает книги и пишет products.json.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR04/lesson &amp;&amp; node parser.js</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Запустить по расписанию</h4></div><p class="cmd-desc s">Каждую минуту обновляет файл, после второго раза останавливается.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR04/lesson &amp;&amp; node cron.js</code></pre></div></div></div>
+</section>
+<section class="page" id="p-lr5" data-page="lr5" hidden><div class="eyebrow">ЛР5</div><h1 class="s">Telegram-бот: конвертер одиниць</h1><p class="muted s">node-telegram-bot-api, BotFather, .env</p><div class="tabs" role="tablist">
+<button class="tab active" type="button" data-tab="about" role="tab">Про що</button>
+<button class="tab" type="button" data-tab="how" role="tab">Як влаштовано</button>
+<button class="tab" type="button" data-tab="terms" role="tab">Ключові поняття</button>
+<button class="tab" type="button" data-tab="show" role="tab">Що показати</button>
+<button class="tab" type="button" data-tab="ask" role="tab">Питання</button>
+<button class="tab" type="button" data-tab="cmd" role="tab">Команди</button>
+</div>
+<div class="panel active" data-tab="about" role="tabpanel"><div class="note meta"><p class="s">Отчёт: Labs/ЛМВ_LR05/ЛМВ_Bahnii_LR05_Report. Код: Labs/ЛМВ_LR05/converter-bot (bot.js, converter.js). Вариант 2. Бот: @ap321312p_bot.</p></div><p class="s">Бот-конвертер единиц измерения. Пользователь пишет «/convert 5 кг фунт», бот отвечает «5 кг = 11.02 фунт». Поддерживаются вес, длина, температура и валюта.</p><p class="s">Бот создан в @BotFather (имя, описание, картинка, текст «About»). Токен лежит в файле .env, а не в коде.</p></div>
+<div class="panel" data-tab="how" role="tabpanel"><ul><li class="s"><b>@BotFather</b> — /newbot создаёт бота и выдаёт токен; /setdescription, /setuserpic, /setabouttext настраивают профиль.</li><li class="s"><b>bot.js</b> — создаёт бота в режиме «polling» (бот сам опрашивает Telegram) и вешает обработчики команд /start, /help, /convert.</li><li class="s"><b>converter.js</b> — вес и длина переводятся в базовую единицу (кг, м), потом в нужную. Температура идёт через градусы Цельсия.</li><li class="s"><b>Валюта</b> — курс берётся из открытого API Национального банка Украины и кешируется на час.</li><li class="s"><b>Ошибки</b> — если смешать разные величины (кг и метры), бот напишет, что так нельзя.</li><li class="s"><b>.env</b> — переменная API_KEY; читается библиотекой «dotenv». Файл не публикуется.</li></ul></div>
+<div class="panel" data-tab="terms" role="tabpanel"><ul><li class="s"><b>Бот</b> — программа, отвечающая на сообщения автоматически.</li><li class="s"><b>Токен</b> — секретный ключ доступа к боту; нельзя показывать и класть в код.</li><li class="s"><b>polling</b> — режим, когда бот сам постоянно спрашивает у Telegram, есть ли новые сообщения.</li><li class="s"><b>webhook</b> — альтернатива: Telegram сам присылает события на адрес.</li><li class="s"><b>onText</b> — обработчик сообщений, подходящих под регулярное выражение.</li><li class="s"><b>dotenv и .env</b> — настройки и секреты вне кода.</li></ul></div>
+<div class="panel" data-tab="show" role="tabpanel"><ol><li class="s">Откройте чат с ботом, нажмите Start: приходит приветствие со списком единиц.</li><li class="s">Напишите «/convert 5 кг фунт», «/convert 100 C F», «/convert 100 USD UAH».</li><li class="s">Покажите bot.js, converter.js и файл .env (без показа токена).</li><li class="s">Покажите в BotFather описание, картинку и About.</li></ol></div>
+<div class="panel" data-tab="ask" role="tabpanel"><div class="qa-bar"><span class="muted">Вопросов: 7. Нажмите на вопрос, чтобы увидеть ответ.</span><button class="btn all-answers" type="button" data-state="hidden">Показать все ответы</button></div><div class="qa-list">
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як створити бота в Telegram?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Написать @BotFather команду /newbot, выбрать название и уникальный логин на «bot». Он вернёт токен.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке токен і де його зберігати?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Ключ доступа к API бота. Хранится в .env, в код и в публичный репозиторий не попадает.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чим polling відрізняється від webhook?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">При polling бот сам запрашивает обновления, при webhook Telegram отправляет их на ваш адрес. Для учебной работы проще polling.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як бот розбирає команду /convert?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Регулярное выражение вытаскивает текст после команды, он делится на три слова: число и две единицы. Число превращается через parseFloat.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як працює конвертація ваги й довжини?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">У каждой единицы есть коэффициент к базовой (кг или м). Значение умножается на коэффициент исходной и делится на коэффициент целевой.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Звідки береться курс валют?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Из открытого API НБУ; курс гривни к валюте. Сохраняется в памяти на час, чтобы не запрашивать каждый раз.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як налаштувати меню команд?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Методом setMyCommands: он передаёт Telegram список команд и описаний, который показывается в меню бота.</p></div></div></div>
+</div></div>
+<div class="panel" data-tab="cmd" role="tabpanel"><div class="note"><p class="s">Команды копируются кнопкой и вставляются в терминал. Пути с пробелами и кириллицей уже в кавычках, не убирайте их.</p></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Запустить бота</h4></div><p class="cmd-desc s">Нужен файл .env со строкой API_KEY=токен. Остановка — Ctrl+C.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR05/converter-bot &amp;&amp; node bot.js</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Проверить конвертер без Telegram</h4></div><p class="cmd-desc s">Проверка функции convert в терминале.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR05/converter-bot &amp;&amp; node -e &quot;require(&#x27;./converter&#x27;).convert(5,&#x27;кг&#x27;,&#x27;фунт&#x27;).then(console.log)&quot;</code></pre></div></div></div>
+</section>
+<section class="page" id="p-lr6" data-page="lr6" hidden><div class="eyebrow">ЛР6</div><h1 class="s">React: компоненти, state і props</h1><p class="muted s">6.1 основи, 6.2 форма реєстрації</p><div class="tabs" role="tablist">
+<button class="tab active" type="button" data-tab="about" role="tab">Про що</button>
+<button class="tab" type="button" data-tab="how" role="tab">Як влаштовано</button>
+<button class="tab" type="button" data-tab="terms" role="tab">Ключові поняття</button>
+<button class="tab" type="button" data-tab="show" role="tab">Що показати</button>
+<button class="tab" type="button" data-tab="ask" role="tab">Питання</button>
+<button class="tab" type="button" data-tab="cmd" role="tab">Команди</button>
+</div>
+<div class="panel active" data-tab="about" role="tabpanel"><div class="note meta"><p class="s">Отчёты: Labs/ЛМВ_LR06/ЛМВ_Bahnii_LR06_1_Report и ЛМВ_Bahnii_LR06_2_Report. Код: Labs/ЛМВ_LR06/part1/my-app и part2/registration-app. Вариант 2 — форма регистрации.</p></div><p class="s">Часть 6.1: создаёте проект «npm init react-app», запускаете его и делаете два своих компонента — функциональный и классовый.</p><p class="s">Часть 6.2: форма регистрации. Пять вложенных компонентов, состояние через useState, передача данных через props, проверка полей и список зарегистрированных.</p></div>
+<div class="panel" data-tab="how" role="tabpanel"><ul><li class="s"><b>6.1: FirstComponent.js</b> — функциональный компонент, возвращает JSX и экспортируется через export default. Подключён в App.js.</li><li class="s"><b>6.1: SecondComponent.js</b> — компонент-класс, наследует React.Component.</li><li class="s"><b>6.2: App</b> — хранит список пользователей и передаёт форме функцию onRegister.</li><li class="s"><b>RegistrationForm</b> — значения всех полей и список «посещённых» полей в state; при успешной отправке вызывает onRegister.</li><li class="s"><b>FormField</b> — один компонент для всех типов поля: текст, email, телефон, число, дата, список, радио, textarea, чекбокс.</li><li class="s"><b>validation.js</b> — все правила: имя только буквы, регулярки для email и телефона, возраст 16–100, дата не в будущем, пароль от 8 символов с цифрой и заглавной, подтверждение, согласие.</li><li class="s"><b>UserList и UserCard</b> — список карточек зарегистрированных; при успехе форма очищается.</li></ul></div>
+<div class="panel" data-tab="terms" role="tabpanel"><ul><li class="s"><b>Компонент</b> — независимый кусок интерфейса, функция или класс, возвращающий разметку.</li><li class="s"><b>JSX</b> — запись разметки внутри JavaScript.</li><li class="s"><b>props</b> — данные, которые родитель передаёт потомку; потомок их не меняет.</li><li class="s"><b>state</b> — внутренние данные компонента; при изменении интерфейс перерисовывается.</li><li class="s"><b>useState</b> — хук, создающий состояние в функциональном компоненте.</li><li class="s"><b>Controlled-поле</b> — значение поля хранится в state, а не в самом input.</li><li class="s"><b>Валидация</b> — проверка введённых данных перед отправкой.</li></ul></div>
+<div class="panel" data-tab="show" role="tabpanel"><ol><li class="s">6.1: запустите «npm start», покажите страницу с двумя компонентами; откройте FirstComponent.js и SecondComponent.js.</li><li class="s">6.2: запустите форму, нажмите «Зареєструватись» с пустыми полями — видны ошибки всех полей.</li><li class="s">Заполните форму правильно: пользователь появляется в списке, форма очищается.</li><li class="s">Покажите дерево компонентов и validation.js.</li></ol></div>
+<div class="panel" data-tab="ask" role="tabpanel"><div class="qa-bar"><span class="muted">Вопросов: 8. Нажмите на вопрос, чтобы увидеть ответ.</span><button class="btn all-answers" type="button" data-state="hidden">Показать все ответы</button></div><div class="qa-list">
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке компонент React?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Часть интерфейса в виде функции или класса, которая возвращает JSX. Компоненты вкладываются друг в друга.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чим функційний компонент відрізняється від класового?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Функция проще, состояние хранится через хуки (useState). Класс наследует React.Component и использует this.state и render.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке props?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Параметры компонента от родителя. В нашей форме поле получает подпись, значение, ошибку и обработчики.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке state і чим відрізняється від props?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">state принадлежит самому компоненту и может меняться, props приходят снаружи и только читаются.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як працює useState?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Возвращает пару: текущее значение и функцию для его изменения. После вызова функции компонент перерисовывается.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як у формі показуються помилки?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">validation.js возвращает объект ошибок. Ошибка поля показывается, если поле уже посещено (ушли из него) или была нажата кнопка отправки.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як дані з форми потрапляють у список?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Форма вызывает onRegister, полученный через props. App добавляет пользователя в свой state, список перерисовывается.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке «підняття стану»?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Общие данные хранятся у ближайшего общего родителя. Список пользователей лежит в App, потому что нужен и форме, и списку.</p></div></div></div>
+</div></div>
+<div class="panel" data-tab="cmd" role="tabpanel"><div class="note"><p class="s">Команды копируются кнопкой и вставляются в терминал. Пути с пробелами и кириллицей уже в кавычках, не убирайте их.</p></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Запустить 6.1</h4></div><p class="cmd-desc s">Откроется http://localhost:3000. Остановка — Ctrl+C.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR06/part1/my-app &amp;&amp; npm start</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Запустить 6.2</h4></div><p class="cmd-desc s">Форма регистрации в браузере.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR06/part2/registration-app &amp;&amp; npm start</code></pre></div></div></div>
+</section>
+<section class="page" id="p-lr7" data-page="lr7" hidden><div class="eyebrow">ЛР7</div><h1 class="s">React: стилі за макетом Figma</h1><p class="muted s">Header 30, react-slick, styled-components</p><div class="tabs" role="tablist">
+<button class="tab active" type="button" data-tab="about" role="tab">Про що</button>
+<button class="tab" type="button" data-tab="how" role="tab">Як влаштовано</button>
+<button class="tab" type="button" data-tab="terms" role="tab">Ключові поняття</button>
+<button class="tab" type="button" data-tab="show" role="tab">Що показати</button>
+<button class="tab" type="button" data-tab="ask" role="tab">Питання</button>
+<button class="tab" type="button" data-tab="cmd" role="tab">Команди</button>
+</div>
+<div class="panel active" data-tab="about" role="tabpanel"><div class="note meta"><p class="s">Отчёт: Labs/ЛМВ_LR07/ЛМВ_Bahnii_LR07_Report. Код: Labs/ЛМВ_LR07/header-app. Вариант 2 — «Header 30».</p></div><p class="s">Нужно было повторить шапку «Header 30» из Figma: меню, поиск, логотип, корзина и слайдер с часами.</p><p class="s">Картинка с часами выгружена из Figma через Export в PNG. Меню раскрывается при наведении, поиск открывает поле, слайдер меняет слайды сам, кнопка BUY NOW увеличивает счётчик корзины.</p></div>
+<div class="panel" data-tab="how" role="tabpanel"><ul><li class="s"><b>App</b> — хранит число товаров в корзине.</li><li class="s"><b>Header</b> — логотип, кнопка корзины и вложенные MenuDropdown и SearchBox.</li><li class="s"><b>MenuDropdown</b> — кнопка Menu с выпадающим списком; пункт Watches при наведении показывает подпункты (state hovered).</li><li class="s"><b>SearchBox</b> — кнопка Search раскрывает поле ввода; Enter запускает поиск.</li><li class="s"><b>HeroSlider</b> — слайдер «react-slick»: три слайда, плавное затухание, три точки справа; BUY NOW добавляет товар в корзину.</li><li class="s"><b>App.css</b> — стили вынесены во внешний файл; размеры и отступы взяты из макета Figma.</li></ul></div>
+<div class="panel" data-tab="terms" role="tabpanel"><ul><li class="s"><b>Figma</b> — онлайн-инструмент для дизайна интерфейсов; из макета берут размеры, цвета и картинки.</li><li class="s"><b>Export</b> — выгрузка картинки из Figma в PNG.</li><li class="s"><b>react-slick</b> — библиотека слайдера для React.</li><li class="s"><b>styled-components</b> — стили, записанные прямо в компонентах.</li><li class="s"><b>hover</b> — состояние «курсор наведён»; в React отслеживается через onMouseEnter и onMouseLeave.</li><li class="s"><b>CSS-файл</b> — внешний файл стилей, подключается через import.</li></ul></div>
+<div class="panel" data-tab="show" role="tabpanel"><ol><li class="s">Запустите «npm start» и сравните страницу с макетом Figma.</li><li class="s">Наведите курсор на Watches: справа раскрываются Smart bands, Classic, Sport.</li><li class="s">Нажмите Search: открывается поле. Подождите: слайды меняются, точки переключают слайд.</li><li class="s">Нажмите BUY NOW: рядом с корзиной растёт счётчик.</li></ol></div>
+<div class="panel" data-tab="ask" role="tabpanel"><div class="qa-bar"><span class="muted">Вопросов: 7. Нажмите на вопрос, чтобы увидеть ответ.</span><button class="btn all-answers" type="button" data-state="hidden">Показать все ответы</button></div><div class="qa-list">
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як ви взяли дані з макета Figma?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Открыл макет, нашёл Header 30, посмотрел размеры и отступы в панели справа. Картинку выгрузил через Export в PNG и положил в src/images.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як зроблено випадаюче меню?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">В компоненте есть state hovered. При наведении на Watches он включается, и рядом рисуется список подпунктов.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як працює слайдер?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Библиотека react-slick получает настройки: автопрокрутка, плавное затухание, точки. Каждый слайд — отдельный блок с картинкой, текстом и кнопкой.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як працює лічильник кошика?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Количество товаров лежит в state компонента App. Кнопка BUY NOW вызывает функцию onBuy, которая увеличивает число, а шапка показывает его.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як підключаються стилі?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Файл App.css импортируется в компонент. Классы задаются через className.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Навіщо розділяти шапку на компоненти?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Каждая часть отвечает за своё: меню, поиск, слайдер. Их проще менять и читать.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чому три слайди однакові?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">В макете один слайд с одной картинкой. Три слайда нужны, чтобы показать работу слайдера и точек.</p></div></div></div>
+</div></div>
+<div class="panel" data-tab="cmd" role="tabpanel"><div class="note"><p class="s">Команды копируются кнопкой и вставляются в терминал. Пути с пробелами и кириллицей уже в кавычках, не убирайте их.</p></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Запустить шапку</h4></div><p class="cmd-desc s">Откроется http://localhost:3000. Остановка — Ctrl+C.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR07/header-app &amp;&amp; npm start</code></pre></div></div></div>
+</section>
+<section class="page" id="p-lr8" data-page="lr8" hidden><div class="eyebrow">ЛР8</div><h1 class="s">REST API ломбарду</h1><p class="muted s">Express, MongoDB, Mongoose, JWT</p><div class="tabs" role="tablist">
+<button class="tab active" type="button" data-tab="about" role="tab">Про що</button>
+<button class="tab" type="button" data-tab="how" role="tab">Як влаштовано</button>
+<button class="tab" type="button" data-tab="terms" role="tab">Ключові поняття</button>
+<button class="tab" type="button" data-tab="show" role="tab">Що показати</button>
+<button class="tab" type="button" data-tab="ask" role="tab">Питання</button>
+<button class="tab" type="button" data-tab="cmd" role="tab">Команди</button>
+</div>
+<div class="panel active" data-tab="about" role="tabpanel"><div class="note meta"><p class="s">Отчёт: Labs/ЛМВ_LR08/ЛМВ_Bahnii_LR08_Report. Код: Labs/ЛМВ_LR08/lombard-api (server.js, models, routes, middleware). Вариант 2 — ломбард.</p></div><p class="s">REST API на Express с базой MongoDB. Четыре сущности: пользователь, клиент, товар в залог и договор. Все маршруты, кроме регистрации и входа, закрыты токеном JWT.</p><p class="s">База стоит на компьютере (порт 27018), сервер работает на порту 5001, потому что 5000 на macOS занят системой.</p></div>
+<div class="panel" data-tab="how" role="tabpanel"><ul><li class="s"><b>server.js</b> — подключает Express, CORS и JSON, маршруты /api/auth (открытые) и /api (за токеном), затем подключается к MongoDB и слушает порт.</li><li class="s"><b>models</b> — User (логин и хеш пароля), Client (ФИО, паспорт), Item (название, описание, оценка), Contract (клиент, товар, сумма, комиссия, даты).</li><li class="s"><b>authRoutes.js</b> — POST /api/auth/register сохраняет пользователя с хешем пароля (bcryptjs); POST /api/auth/login проверяет пароль и выдаёт JWT на один час.</li><li class="s"><b>authMiddleware.js</b> — читает заголовок Authorization, проверяет токен, без него отвечает 401.</li><li class="s"><b>apiRoutes.js</b> — для клиентов, товаров и договоров запросы GET, GET по id, POST, PUT, DELETE. Договор при чтении подтягивает клиента и товар.</li><li class="s"><b>PATCH /api/contracts/:id/return</b> — закрывает договор, пишет дату возврата и показывает сумму к оплате: сумма займа плюс комиссия.</li><li class="s"><b>GET /api/report/active</b> — число открытых договоров и общая сумма выданных займов.</li><li class="s"><b>.env</b> — порт, адрес базы и секрет токена; не публикуется.</li></ul></div>
+<div class="panel" data-tab="terms" role="tabpanel"><ul><li class="s"><b>REST API</b> — интерфейс на основе HTTP-запросов: GET читает, POST создаёт, PUT меняет, DELETE удаляет.</li><li class="s"><b>Express</b> — веб-фреймворк для Node.js.</li><li class="s"><b>MongoDB</b> — база данных, где данные хранятся документами, похожими на JSON.</li><li class="s"><b>Mongoose</b> — библиотека, которая описывает модели (схемы) для MongoDB.</li><li class="s"><b>JWT</b> — подписанный токен: сервер выдаёт его при входе, клиент присылает в заголовке Authorization.</li><li class="s"><b>bcrypt</b> — хеширование паролей: хранится не пароль, а его необратимый хеш.</li><li class="s"><b>middleware</b> — промежуточная функция, которая обрабатывает запрос до маршрута.</li><li class="s"><b>401</b> — код «не авторизован».</li></ul></div>
+<div class="panel" data-tab="show" role="tabpanel"><ol><li class="s">Запустите MongoDB и сервер, покажите в консоли «Підключено до MongoDB успішно!».</li><li class="s">Запрос без токена к /api/clients — ответ 401.</li><li class="s">Зарегистрируйтесь и войдите: сервер возвращает токен.</li><li class="s">Создайте клиента, товар и договор с токеном; покажите список договоров с подтянутыми данными.</li><li class="s">Верните товар (PATCH return) и покажите отчёт /api/report/active.</li></ol></div>
+<div class="panel" data-tab="ask" role="tabpanel"><div class="qa-bar"><span class="muted">Вопросов: 8. Нажмите на вопрос, чтобы увидеть ответ.</span><button class="btn all-answers" type="button" data-state="hidden">Показать все ответы</button></div><div class="qa-list">
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке REST API?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Способ общения клиента с сервером по HTTP, где адрес указывает ресурс, а метод — действие: GET, POST, PUT, DELETE.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке Mongoose і навіщо схеми?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Mongoose описывает форму документов в MongoDB и проверяет данные. Из схемы получаем модель с методами find, create и т.д.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як реалізовано авторизацію?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Регистрация сохраняет хеш пароля. Вход проверяет пароль и выдаёт JWT. Дальше токен приходит в заголовке Authorization.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Для чого bcrypt?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Чтобы не хранить пароли открыто. В базе лежит хеш, из которого пароль восстановить нельзя.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що робить authMiddleware?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Читает заголовок, проверяет подпись и срок токена. Если всё хорошо — пропускает запрос, иначе возвращает 401.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як у договорі зв’язані клієнт і товар?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">В схеме договора поля содержат id клиента и товара (ссылки). При чтении метод populate подставляет сами документы.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як рахується сума до сплати?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">При возврате сумма займа плюс комиссия; дата возврата записывается в договор.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чому порт 5001?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Порт 5000 на macOS занят системной службой AirPlay.</p></div></div></div>
+</div></div>
+<div class="panel" data-tab="cmd" role="tabpanel"><div class="note"><p class="s">Команды копируются кнопкой и вставляются в терминал. Пути с пробелами и кириллицей уже в кавычках, не убирайте их.</p></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Запустить MongoDB</h4></div><p class="cmd-desc s">Локальная база на порту 27018. Папка данных — любая своя, например db.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>mkdir -p ~/lombard-db &amp;&amp; mongod --port 27018 --dbpath ~/lombard-db</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Запустить сервер</h4></div><p class="cmd-desc s">Нужен файл .env с PORT, MONGO_URI и JWT_SECRET. Для автоматического перезапуска — npm run dev.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR08/lombard-api &amp;&amp; npm start</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Запрос без токена</h4></div><p class="cmd-desc s">Должен вернуться ответ 401.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>curl -i http://localhost:5001/api/clients</code></pre></div></div></div>
+</section>
+<section class="page" id="p-faq" data-page="faq" hidden><h1 class="s">Часті питання</h1><div class="panel active" data-tab="main"><div class="qa-bar"><span class="muted">Вопросов: 7. Нажмите на вопрос, чтобы увидеть ответ.</span><button class="btn all-answers" type="button" data-state="hidden">Показать все ответы</button></div><div class="qa-list">
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чим ES5 відрізняється від ES6?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">ES5 — функции-конструкторы, prototype и var. ES6 — классы, let и const, стрелочные функции, шаблонные строки.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке асинхронність у JavaScript?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Долгие операции (сеть, файлы) не блокируют программу. Результат приходит позже через колбэк, промис или await.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке npm і package.json?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">npm ставит пакеты. package.json хранит список зависимостей, скрипты запуска и информацию о проекте.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке JSON?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Текстовый формат для хранения и передачи данных: объекты, массивы, строки, числа.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чим відрізняється React від звичайного JavaScript?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">React описывает интерфейс компонентами и сам обновляет страницу при изменении state.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Для чого файл .env?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">В нём лежат секреты и настройки (токен, адрес базы). Его не кладут в код и не публикуют.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чим відрізняється SQL від MongoDB?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">SQL хранит данные в таблицах со строгой схемой. MongoDB хранит документы, похожие на JSON, и схема гибче.</p></div></div></div>
+</div></div></section>
+<section class="page" id="p-trouble" data-page="trouble" hidden><h1 class="s">Якщо не запускається</h1><div class="panel active" data-tab="main"><h3 class="s">Команда node не найдена</h3><p class="s">Node.js не установлен или терминал открыт до установки. Установите Node.js с сайта nodejs.org и откройте терминал заново.</p><h3 class="s">Ошибка «Cannot find module»</h3><p class="s">Не установлены пакеты. В папке проекта выполните «npm install».</p><h3 class="s">Порт занят (EADDRINUSE)</h3><p class="s">Другая программа уже слушает этот порт. Остановите её (Ctrl+C в том окне) или поменяйте порт. В ЛР8 порт 5001, потому что 5000 занят системой.</p><h3 class="s">Бот не отвечает (ЛР5)</h3><p class="s">Проверьте, что запущено «node bot.js», что в .env есть API_KEY и что нет второго запущенного экземпляра: у одного бота должен работать один polling.</p><h3 class="s">Ошибка подключения к MongoDB (ЛР8)</h3><p class="s">Сначала запустите «mongod --port 27018 --dbpath …», потом сервер. Адрес в .env: mongodb://127.0.0.1:27018/lombard_db.</p><h3 class="s">Страница React пустая или не обновляется</h3><p class="s">Остановите «npm start» (Ctrl+C) и запустите снова. Если не помогло — удалите папку node_modules и выполните «npm install».</p></div></section>
+</div></main>
+<script>
+(function(){
+  var pages = document.querySelectorAll('.page');
+  var navItems = document.querySelectorAll('.nav-item');
+  var body = document.body;
+  var current = null;
+
+  function showPage(id, tab, noScroll){
+    var target = document.getElementById('p-' + id) || document.getElementById('p-overview');
+    id = target.getAttribute('data-page');
+    if (current !== target){
+      pages.forEach(function(p){ p.hidden = (p !== target); });
+      current = target;
+      // повторный запуск анимации
+      target.style.animation = 'none'; void target.offsetWidth; target.style.animation = '';
+    }
+    navItems.forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-page') === id); });
+    if (tab) showTab(target, tab);
+    if (!noScroll) window.scrollTo({top:0});
+    body.classList.remove('nav-open');
+    return target;
+  }
+  function showTab(page, tab){
+    var tabs = page.querySelectorAll('.tab');
+    if (!tabs.length) return;
+    var found = false;
+    tabs.forEach(function(t){ if (t.getAttribute('data-tab') === tab) found = true; });
+    if (!found) tab = tabs[0].getAttribute('data-tab');
+    tabs.forEach(function(t){ t.classList.toggle('active', t.getAttribute('data-tab') === tab); });
+    page.querySelectorAll('.panel').forEach(function(p){
+      var on = p.getAttribute('data-tab') === tab;
+      if (on && !p.classList.contains('active')){ p.classList.add('active'); p.style.animation='none'; void p.offsetWidth; p.style.animation=''; }
+      else if (!on) p.classList.remove('active');
+    });
+  }
+  function route(){
+    var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    var parts = h.split('/');
+    showPage(parts[0] || 'overview', parts[1], true);
+    window.scrollTo({top:0});
+  }
+  window.addEventListener('hashchange', route);
+
+  // вкладки
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      var page = t.closest('.page');
+      showTab(page, t.getAttribute('data-tab'));
+      history.replaceState(null, '', '#' + page.getAttribute('data-page') + '/' + t.getAttribute('data-tab'));
+    });
+  });
+
+  // ответы
+  function setQA(qa, open){
+    qa.classList.toggle('open', open);
+    qa.querySelector('.q').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  document.querySelectorAll('.qa .q').forEach(function(b){
+    b.addEventListener('click', function(){ var qa = b.closest('.qa'); setQA(qa, !qa.classList.contains('open')); syncAll(qa.closest('.panel')); });
+  });
+  function syncAll(panel){
+    var all = panel.querySelectorAll('.qa'), open = panel.querySelectorAll('.qa.open');
+    panel.querySelectorAll('.all-answers').forEach(function(btn){
+      var allOpen = all.length && open.length === all.length;
+      btn.setAttribute('data-state', allOpen ? 'shown' : 'hidden');
+      btn.textContent = allOpen ? 'Скрыть все ответы' : 'Показать все ответы';
+    });
+  }
+  document.querySelectorAll('.all-answers').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var panel = btn.closest('.panel');
+      var show = btn.getAttribute('data-state') !== 'shown';
+      panel.querySelectorAll('.qa').forEach(function(qa){ setQA(qa, show); });
+      syncAll(panel);
+    });
+  });
+
+  // копирование
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false; try { ok = document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+  function doCopy(text){
+    if (navigator.clipboard && window.isSecureContext !== false && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var code = b.parentNode.querySelector('code').textContent;
+      doCopy(code).then(function(ok){
+        b.textContent = ok ? 'Скопировано' : 'Не вышло: выделите вручную';
+        b.classList.toggle('done', !!ok);
+        setTimeout(function(){ b.textContent = 'Копировать'; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // меню на телефоне
+  document.getElementById('burger').addEventListener('click', function(){ body.classList.toggle('nav-open'); });
+  document.getElementById('scrim').addEventListener('click', function(){ body.classList.remove('nav-open'); });
+  navItems.forEach(function(a){ a.addEventListener('click', function(){ body.classList.remove('nav-open'); }); });
+
+  // поиск
+  var index = [];
+  function norm(s){ return s.toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' '); }
+  var pageTitles = {};
+  pages.forEach(function(p){
+    var h = p.querySelector('h1'), e = p.querySelector('.eyebrow');
+    pageTitles[p.getAttribute('data-page')] = (e ? e.textContent + '. ' : '') + h.textContent;
+  });
+  document.querySelectorAll('.page .s').forEach(function(el){
+    var text = el.textContent.replace(/\s+/g,' ').trim();
+    if (!text) return;
+    var page = el.closest('.page'), panel = el.closest('.panel');
+    var tabId = panel ? panel.getAttribute('data-tab') : 'main';
+    var tabLabel = '';
+    if (panel && tabId !== 'main'){
+      var tb = page.querySelector('.tab[data-tab="' + tabId + '"]'); tabLabel = tb ? tb.textContent : '';
+    }
+    var ans = el.classList.contains('a-text') ? el.closest('.qa').querySelector('.q-text').textContent : '';
+    index.push({el: el, text: text, n: norm(text + ' ' + ans), page: page.getAttribute('data-page'), tab: tabId, tabLabel: tabLabel});
+  });
+  var q = document.getElementById('q'), res = document.getElementById('results'), box = document.getElementById('searchBox');
+  function esc(s){ return s.replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+  function snippet(text, words){
+    var n = norm(text), pos = -1;
+    for (var i=0;i<words.length;i++){ var p = n.indexOf(words[i]); if (p >= 0 && (pos < 0 || p < pos)) pos = p; }
+    if (pos < 0) pos = 0;
+    var start = Math.max(0, pos - 50), end = Math.min(text.length, pos + 130);
+    var s = text.slice(start, end);
+    var out = esc(s);
+    words.forEach(function(w){
+      if (!w) return;
+      var re = new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi');
+      out = out.replace(re, '<mark>$1</mark>');
+    });
+    return (start > 0 ? '…' : '') + out + (end < text.length ? '…' : '');
+  }
+  function search(){
+    var val = norm(q.value.trim());
+    box.classList.toggle('has', !!val);
+    if (val.length < 2){ res.classList.remove('show'); res.innerHTML=''; return; }
+    var words = val.split(' ').filter(Boolean);
+    var hits = index.filter(function(it){ return words.every(function(w){ return it.n.indexOf(w) >= 0; }); });
+    var html = '<div class="head">Найдено: ' + hits.length + (hits.length > 40 ? ' (показаны первые 40)' : '') + '</div>';
+    if (!hits.length) html += '<div class="none">Ничего не найдено. Попробуйте другое слово или его часть.</div>';
+    hits.slice(0, 40).forEach(function(h, i){
+      html += '<button class="res" type="button" data-i="' + index.indexOf(h) + '"><div class="where">' + esc(pageTitles[h.page]) + (h.tabLabel ? ' → ' + esc(h.tabLabel) : '') + '</div><div class="snip">' + snippet(h.text, words) + '</div></button>';
+    });
+    res.innerHTML = html; res.classList.add('show');
+  }
+  q.addEventListener('input', search);
+  q.addEventListener('focus', function(){ if (q.value.trim().length >= 2) search(); });
+  document.getElementById('clr').addEventListener('click', function(){ q.value=''; search(); q.focus(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ res.classList.remove('show'); q.blur(); body.classList.remove('nav-open'); } });
+  document.addEventListener('click', function(e){ if (!box.contains(e.target)) res.classList.remove('show'); });
+  res.addEventListener('click', function(e){
+    var b = e.target.closest('.res'); if (!b) return;
+    var it = index[+b.getAttribute('data-i')];
+    location.hash = '#' + it.page + (it.tab !== 'main' ? '/' + it.tab : '');
+    showPage(it.page, it.tab !== 'main' ? it.tab : null, true);
+    var qa = it.el.closest('.qa'); if (qa) setQA(qa, true);
+    res.classList.remove('show');
+    setTimeout(function(){
+      var r = it.el.getBoundingClientRect();
+      window.scrollTo({top: window.pageYOffset + r.top - 150, behavior: 'smooth'});
+      var tgt = qa || it.el.closest('li,p,.cmd,pre') || it.el;
+      tgt.classList.remove('flash'); void tgt.offsetWidth; tgt.classList.add('flash');
+    }, 120);
+  });
+  window.__lmvSearch = {count: function(v){ q.value = v; search(); return res.querySelectorAll('.res').length; }};
+
+  route();
+})();
+</script>
+</body>
+</html>
