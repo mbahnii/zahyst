@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Курсова: Конспекти — шпаргалка</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --ink:#1d2433; --muted:#5d667a; --line:#e3e6ee;
+  --brand:#2f5bea; --brand-d:#2347c0; --brand-l:#e8eeff; --ok:#1c7c4d; --ok-l:#e4f5ec;
+  --warn:#9a6700; --warn-l:#fff4d6; --bad:#b3261e; --bad-l:#fde8e6;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --side:272px; --top:60px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden}
+button{font:inherit;color:inherit}
+a{color:var(--brand)}
+
+/* верхняя панель */
+.top{position:fixed;inset:0 0 auto 0;height:var(--top);background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 16px;z-index:30}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;position:relative;flex:none}
+.burger span,.burger span::before,.burger span::after{position:absolute;left:10px;width:18px;height:2px;background:var(--ink);border-radius:2px;content:"";transition:transform .25s ease,opacity .2s ease}
+.burger span{top:18px}.burger span::before{top:-6px;left:0}.burger span::after{top:6px;left:0}
+body.nav-open .burger span{background:transparent}
+body.nav-open .burger span::before{transform:translateY(6px) rotate(45deg)}
+body.nav-open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+.brand{font-weight:700;font-size:17px;white-space:nowrap;letter-spacing:.1px}
+.brand small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.search{position:relative;flex:1;max-width:520px;margin-left:auto}
+.search input{width:100%;height:42px;border:1px solid var(--line);border-radius:12px;padding:0 40px 0 14px;font:inherit;background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+.search input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-l)}
+.search .clear{position:absolute;right:6px;top:6px;width:30px;height:30px;border:0;background:transparent;border-radius:8px;cursor:pointer;color:var(--muted);opacity:0;pointer-events:none;transition:opacity .2s}
+.search.has .clear{opacity:1;pointer-events:auto}
+.results{position:absolute;left:0;right:0;top:48px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(20,30,60,.16);
+  max-height:min(70vh,520px);overflow:auto;opacity:0;transform:translateY(-6px);pointer-events:none;visibility:hidden;transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.results.show{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.res{display:block;width:100%;text-align:left;border:0;background:#fff;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.res:hover,.res:focus{background:var(--brand-l);outline:none}
+.res .where{font-size:12px;color:var(--brand-d);font-weight:600;margin-bottom:2px}
+.res .snip{font-size:14px;line-height:1.45;color:var(--ink)}
+.results .none{padding:14px;color:var(--muted)}
+.results .head{padding:8px 14px;font-size:12px;color:var(--muted);background:#fafbfe;position:sticky;top:0;border-bottom:1px solid var(--line)}
+mark{background:#ffe27a;color:inherit;border-radius:3px;padding:0 1px}
+
+/* боковая навигация */
+.side{position:fixed;top:var(--top);bottom:0;left:0;width:var(--side);background:#fff;border-right:1px solid var(--line);overflow-y:auto;padding:12px 10px 28px;z-index:25;transition:transform .28s ease}
+.nav-group{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:700;padding:14px 10px 6px}
+.nav-item{display:block;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink);transition:background .18s,color .18s}
+.nav-item:hover{background:#f0f3fa}
+.nav-item .nl{font-weight:600;display:block;font-size:15px}
+.nav-item .ns{display:block;font-size:12.5px;color:var(--muted);line-height:1.3}
+.nav-item.active{background:var(--brand-l);color:var(--brand-d)}
+.nav-item.active .ns{color:#4a62b8}
+.scrim{position:fixed;inset:var(--top) 0 0 0;background:rgba(20,28,50,.35);opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:24}
+
+/* основное */
+main{margin-left:var(--side);padding:calc(var(--top) + 24px) 28px 80px;min-height:100vh}
+.wrap{max-width:900px;margin:0 auto}
+.page{animation:fade .32s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-block;background:var(--brand);color:#fff;font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px;margin-bottom:6px}
+h1{font-size:30px;line-height:1.2;margin:4px 0 16px;letter-spacing:-.2px}
+h3{font-size:20px;margin:30px 0 8px}
+h4{font-size:16px;margin:18px 0 6px}
+p{margin:.55em 0}
+.muted{color:var(--muted)}
+ul,ol{padding-left:1.3em;margin:.5em 0}
+li{margin:.35em 0}
+.page li::marker{color:var(--brand)}
+b{font-weight:650}
+.note{background:var(--brand-l);border:1px solid #cfd9ff;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:15px}
+.note.meta p{margin:.2em 0}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;font:13.5px/1.5 var(--mono);white-space:pre}
+
+/* вкладки */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 12px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;cursor:pointer;font-size:14.5px;white-space:nowrap;transition:background .18s,color .18s,border-color .18s,box-shadow .18s}
+.tab:hover{border-color:#b9c6f5}
+.tab.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(47,91,234,.28)}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 22px 22px;box-shadow:0 1px 2px rgba(20,30,60,.04)}
+.panel.active{display:block;animation:fade .28s ease both}
+.panel>h3:first-child{margin-top:16px}
+
+/* вопросы и ответы */
+.qa-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 4px}
+.btn{border:1px solid var(--brand);color:var(--brand-d);background:#fff;border-radius:10px;padding:7px 14px;cursor:pointer;transition:background .18s,color .18s}
+.btn:hover{background:var(--brand-l)}
+.qa{border:1px solid var(--line);border-radius:12px;margin:9px 0;background:#fff;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.qa.open{border-color:#b9c6f5;box-shadow:0 4px 14px rgba(47,91,234,.08)}
+.q{display:flex;width:100%;gap:12px;align-items:flex-start;justify-content:space-between;text-align:left;border:0;background:transparent;padding:12px 14px;cursor:pointer;font-weight:600}
+.q:hover{background:#f7f9ff}
+.chev{flex:none;width:10px;height:10px;margin-top:8px;border-right:2px solid var(--brand);border-bottom:2px solid var(--brand);transform:rotate(45deg);transition:transform .25s ease}
+.qa.open .chev{transform:rotate(-135deg);margin-top:11px}
+.a-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.qa.open .a-wrap{grid-template-rows:1fr}
+.a-in{overflow:hidden;min-height:0}
+.a-text{margin:0;padding:2px 16px 14px 14px;color:#2b3550;opacity:0;transition:opacity .25s ease}
+.qa.open .a-text{opacity:1}
+
+/* команды */
+.cmd{border:1px solid var(--line);border-radius:14px;margin:14px 0;padding:12px 14px 14px;background:#fff}
+.cmd-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.cmd-head h4{margin:0;font-size:16px}
+.cmd-desc{margin:.3em 0 .6em;color:#3a4560;font-size:15px}
+.badge{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:normal}
+.badge.ok{background:var(--ok-l);color:var(--ok)}
+.badge.build,.badge.path{background:var(--warn-l);color:var(--warn)}
+.badge.no{background:var(--bad-l);color:var(--bad)}
+.code-box{position:relative}
+pre.code{margin:0;background:#12182b;color:#e8ecf8;border-radius:10px;padding:12px 90px 12px 14px;overflow-x:auto;font:13px/1.55 var(--mono);white-space:pre}
+.copy{position:absolute;top:7px;right:7px;border:1px solid #3a4468;background:#1d2540;color:#dfe6ff;border-radius:8px;padding:4px 10px;font-size:12.5px;cursor:pointer;transition:background .2s,border-color .2s}
+.copy:hover{background:#2a3560}
+.copy.done{background:#1f6a45;border-color:#2c8c5d;color:#fff}
+
+.flash{animation:flash 1.8s ease}
+@keyframes flash{0%,40%{background:#fff0b3}100%{background:transparent}}
+.page[hidden]{display:none}
+
+@media (max-width:900px){
+  :root{--side:min(84vw,300px)}
+  .burger{display:block}
+  .side{transform:translateX(-102%);box-shadow:none}
+  body.nav-open .side{transform:none;box-shadow:12px 0 40px rgba(20,28,60,.25)}
+  body.nav-open .scrim{opacity:1;pointer-events:auto}
+  main{margin-left:0;padding:calc(var(--top) + 14px) 14px 60px}
+  h1{font-size:25px}
+  .panel{padding:4px 14px 16px;border-radius:14px}
+  .brand small{display:none}
+  .brand{font-size:15px}
+  .tab{padding:6px 12px;font-size:14px}
+}
+@media (max-width:520px){
+  .brand{display:none}
+  .top{padding:0 10px}
+  pre.code{padding-right:14px;padding-top:40px}
+  .copy{top:6px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="burger" id="burger" type="button" aria-label="Меню"><span></span></button>
+  <div class="brand">Курсова: Конспекти — шпаргалка<small>Багній М.С., ПІ-231 · Жереб Д.В.</small></div>
+  <div class="search" id="searchBox">
+    <input id="q" type="search" placeholder="Поиск по всему тексту..." autocomplete="off" aria-label="Поиск">
+    <button class="clear" id="clr" type="button" aria-label="Очистить">✕</button>
+    <div class="results" id="results" role="listbox"></div>
+  </div>
+</header>
+<nav class="side" id="side" aria-label="Навигация">
+<div class="nav-group">Розділи</div>
+<a href="#overview" class="nav-item" data-page="overview"><span class="nl">1. Коротко про проєкт</span><span class="ns">тема, мета, що вміє</span></a>
+<a href="#arch" class="nav-item" data-page="arch"><span class="nl">2. Як усе влаштовано</span><span class="ns">частини і хто за що</span></a>
+<a href="#worker" class="nav-item" data-page="worker"><span class="nl">3. Worker: запуск, перевірка, зупинка</span><span class="ns">ГОЛОВНЕ: команди по кроках</span></a>
+<a href="#other" class="nav-item" data-page="other"><span class="nl">4. Інші команди</span><span class="ns">сайт, тести, git, Ollama</span></a>
+<a href="#demo" class="nav-item" data-page="demo"><span class="nl">5. Що показати на захисті</span><span class="ns">сценарій демо по кроках</span></a>
+<a href="#qa" class="nav-item" data-page="qa"><span class="nl">6. Питання комісії</span><span class="ns">18 питань зі схованими відповідями</span></a>
+<a href="#trouble" class="nav-item" data-page="trouble"><span class="nl">7. Якщо щось зламалось</span><span class="ns">симптом і що робити</span></a>
+</nav>
+<div class="scrim" id="scrim"></div>
+<main><div class="wrap" id="wrap">
+<section class="page" id="p-overview" data-page="overview" hidden><div class="eyebrow">1</div><h1 class="s">Коротко про проєкт</h1><div class="panel active" data-tab="main"><div class="note s">Тема курсової: «Розробка вебплатформи для архівування та пошуку матеріалів навчальних занять». Студент: Багній М.С., ПІ-231. Керівник: Жереб Д.В. Реальний проєкт називається «Конспекти»: https://mbahnii.github.io/konspekty/</div>
+<h3 class="s">Суть в шести рядках</h3>
+<ul><li class="s"><b>Навіщо</b> — відеозапис заняття незручно повторювати: щоб знайти одне пояснення, треба перемотувати годину. Платформа перетворює відео на короткий конспект і дає по ньому пошук.</li><li class="s"><b>Що робить</b> — студент вставляє посилання на YouTube-відео, а ноутбук сам завантажує текст відео (субтитри, а якщо їх немає — розпізнає мову), вибирає кадри, пише конспект і публікує його на сайті.</li><li class="s"><b>Що в конспекті</b> — «Головне», розділи з кадрами, покрокові «Інструкції» з командами для копіювання, «Терміни», «На потім».</li><li class="s"><b>Як користуватись</b> — сайт працює як застосунок на телефоні (PWA), відкриті конспекти читаються без інтернету, є пошук по розділах, термінах та інструкціях.</li><li class="s"><b>Чим відрізняється від формулювання теми</b> — у темі є документи, презентації, PDF, ролі студент/викладач/адміністратор, прив'язка до дисципліни й викладача. У проєкті матеріал — це відео за посиланням (плюс фото конспектів з розпізнаванням тексту), ролі — гість, користувач, адміністратор. Документи, роль викладача та модерація — у планах. Про це краще сказати комісії самому.</li><li class="s"><b>Із чого зроблено</b> — сайт на Vite + React, хмара Supabase, фонова програма «worker» на Python для macOS, конспект пише мовна модель у фоні, публікація через GitHub.</li></ul>
+</div></section>
+<section class="page" id="p-arch" data-page="arch" hidden><div class="eyebrow">2</div><h1 class="s">Як усе влаштовано</h1><div class="panel active" data-tab="main"><pre class="diagram s">САЙТ (телефон, ноутбук; React + Vite, PWA)
+   |  студент вставляє посилання
+   v
+ЧЕРГА в хмарі Supabase (таблиця queue; вхід і правила RLS)
+   |  «дзвінок» (або перевірка раз на хвилину)
+   v
+WORKER на ноутбуці (Python, служба launchd)
+   |  yt-dlp: текст і кадри  -&gt;  МОДЕЛЬ пише конспект  -&gt;  перевірка
+   v
+ПУБЛІКАЦІЯ: конспект у базу Supabase + git push (public/data)
+   |  GitHub Actions збирає сайт
+   v
+САЙТ на GitHub Pages показує готовий конспект</pre>
+<h3 class="s">Шість частин</h3>
+<ul><li class="s"><b>Сайт</b> — папка app/ (Vite + React, PWA). Показує конспекти, шукає, приймає посилання. Сам нічого важкого не рахує.</li><li class="s"><b>Хмара (Supabase)</b> — база PostgreSQL, вхід (email і пароль, Google, GitHub, Telegram), правила доступу RLS: кожен бачить тільки свої рядки. Таблиці: kv (прогрес, налаштування), queue (черга), notes (конспекти).</li><li class="s"><b>Черга</b> — таблиця queue. Сайт кладе туди посилання. Статуси: «у черзі», «обробляється», «готово» або «помилка».</li><li class="s"><b>Worker</b> — папка worker/, файл worker.py (версія 3.4). Служба macOS (launchd), що працює у фоні, тримає «живе» з'єднання з хмарою (посилання підхоплюється одразу), а також раз на хвилину перевіряє чергу.</li><li class="s"><b>Модель</b> — пише конспект. Конспект пише мовна модель у фоні. Готовий файл summary.json перевіряє скрипт check_summary.py.</li><li class="s"><b>Публікація</b> — worker збирає дані (node scripts/build-data.mjs), коммітить тільки папку public/data і робить git push. GitHub Actions сам збирає сайт і викладає на GitHub Pages. Конспект також іде прямо в базу Supabase.</li></ul>
+<h3 class="s">Шлях одного відео по кроках</h3>
+<ol><li class="s">Студент вставляє посилання на сайті (кнопка «Додати відео» на пілюлі внизу).</li><li class="s">Сайт кладе рядок у чергу Supabase. Статус «у черзі».</li><li class="s">Worker отримує «дзвінок» (або перевіряє чергу раз на хвилину) і бере завдання, статус «обробляється».</li><li class="s">Скрипт yt2txt.py завантажує субтитри мовою відео (якщо їх немає — Whisper розпізнає звук) і вирізає кадри в папку output/.</li><li class="s">Модель пише summary.json, скрипт check_summary.py перевіряє його за форматом. Поганий файл переїжджає в summary.bad.json.</li><li class="s">Worker публікує конспект (база + git push), GitHub збирає сайт, статус «готово». Конспект з'являється на сайті.</li></ol>
+<h3 class="s">Де що лежить</h3>
+<ul><li class="s"><b>Проєкт</b> — ~/Projects/Конспекти/</li><li class="s"><b>Сайт і його git</b> — app/ (репозиторій github.com/mbahnii/konspekty, корінь = app/)</li><li class="s"><b>Worker, лог, .env</b> — worker/worker.py, worker/worker.log, worker/.env (шаблон без значень: worker/.env.example)</li><li class="s"><b>Служба launchd</b> — ~/Library/LaunchAgents/com.konspekty.worker.plist (запускає /opt/homebrew/bin/python3 worker/worker.py, RunAtLoad і KeepAlive, пауза між перезапусками 30 с, вивід у worker.log)</li><li class="s"><b>Програма-вікно</b> — Konspekty Worker.app у корені проєкту (код: monitor/Monitor.swift)</li><li class="s"><b>Файл з ключами</b> — _секреты/КЛЮЧИ.txt: значення нікому не показувати і не копіювати в чат та на слайди</li><li class="s"><b>Скачані відео і конспекти</b> — output/ (поза git, копії немає, тому бекап робити самому)</li></ul></div></section>
+<section class="page" id="p-worker" data-page="worker" hidden><div class="eyebrow">3</div><h1 class="s">Worker: запуск, перевірка, зупинка</h1><div class="panel active" data-tab="main"><div class="note s">Станом на момент складання сторінки worker працює: процес знайдено командою pgrep, в логу «worker started, version 3.4» і щохвилини «queue is empty», Ollama відповідає. Команди launchctl і brew на цьому Mac НЕ запускались: це команди для вас. Блоки з написом «не проверялось» виконуйте самі. У блоках немає знаків # (коментарів), щоб Термінал не плутався при вставці.</div>
+<h3 class="s">Найпростіше: програма Konspekty Worker.app</h3>
+<p class="s">Окремі команди не потрібні. Програма показує зелений або червоний кружок («Worker is running» / «Worker is stopped»), номер процесу, час роботи, версію коду і версію працюючого worker, а також останні рядки логу. Кнопки: «Start» (запустити), «Stop» (зупинити), «Restart» (перезапустити), «Open log file» (відкрити лог), прапорець «Follow log» (стежити за кінцем логу). Підписи кнопок в програмі англійською, так зібрано.</p>
+<ul><li class="s">«Stop» і «Restart» питають підтвердження (вікна «Stop the worker?» і «Restart the worker?»). Перезапуск триває кілька секунд.</li><li class="s">Якщо код worker.py змінили після запуску, програма показує помаранчеву смужку: «The worker code changed after it started. Press Restart to apply the changes.» Тоді натисніть «Restart».</li><li class="s">Рядок із блискавкою: «Live link to the website» означає, що нові посилання підхоплюються миттєво; «No live link» означає, що черга перевіряється раз на хвилину.</li></ul>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Відкрити програму</h4><span class="badge path">Путь проверен, не запускалось</span></div><p class="cmd-desc s">Відкриває Konspekty Worker.app. Якщо macOS питає дозвіл на доступ до робочого столу, дозвольте: програма читає лог.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>P="$HOME/Projects/Конспекти"
+open "$P/Konspekty Worker.app"</code></pre></div></div>
+<h3 class="s">1. Перевірити, чи запущений worker</h3>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Чи є процес worker.py</h4><span class="badge ok">Проверено на этом Mac (только чтение)</span></div><p class="cmd-desc s">Показує номер процесу та шлях. Якщо рядка немає, worker зупинений. Тільки читає список процесів.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>pgrep -fl worker.py</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Стан служби в launchd</h4><span class="badge no">Не проверялось, выполнять самому</span></div><p class="cmd-desc s">Показує, чи завантажена служба, її state (running), номер процесу і причину останнього виходу. Якщо пише «Could not find service», служба не завантажена: див. «Запустити».</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>launchctl print "gui/$(id -u)/com.konspekty.worker" | head -n 30</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Короткий список служб</h4><span class="badge no">Не проверялось, выполнять самому</span></div><p class="cmd-desc s">Три колонки: номер процесу (або тире, якщо не працює), код останнього виходу, ім'я.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>launchctl list | grep konspekty</code></pre></div></div>
+<h3 class="s">2. Подивитись лог</h3>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Останні 30 рядків</h4><span class="badge ok">Проверено на этом Mac (только чтение)</span></div><p class="cmd-desc s">У нормі: «worker started, version 3.4», «[link] connected — new links are picked up instantly», «queue is empty». Під час роботи: рядок зі знаком ▶ (почав завантаження відео), «DONE in …», «done (via database)».</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>P="$HOME/Projects/Конспекти"
+tail -n 30 "$P/worker/worker.log"</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Стежити за логом наживо</h4><span class="badge path">Путь проверен, не запускалось</span></div><p class="cmd-desc s">Нові рядки з'являються самі. Вийти: Ctrl+C. Саме це добре показувати комісії під час демо.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>P="$HOME/Projects/Конспекти"
+tail -f "$P/worker/worker.log"</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Тільки помилки</h4><span class="badge ok">Проверено на этом Mac (только чтение)</span></div><p class="cmd-desc s">Фільтрує рядки зі словами failed, error, Traceback. «pass failed … nodename nor servname» означає, що немає інтернету; worker не падає, а повторює спробу.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>P="$HOME/Projects/Конспекти"
+grep -i -E "failed|error|Traceback" "$P/worker/worker.log" | tail -n 20</code></pre></div></div>
+<h3 class="s">3. Увімкнути, вимкнути, перезапустити службу com.konspekty.worker</h3>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Увімкнути (запустити) службу</h4><span class="badge no">Не проверялось, выполнять самому</span></div><p class="cmd-desc s">Спочатку enable, потім bootstrap: так само це робить кнопка «Start». Якщо пише «Bootstrap failed: 5: Input/output error», служба вже завантажена: перевірте pgrep.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>launchctl enable "gui/$(id -u)/com.konspekty.worker"
+launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.konspekty.worker.plist"</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Вимкнути (зупинити) службу</h4><span class="badge no">Не проверялось, выполнять самому</span></div><p class="cmd-desc s">Те саме, що кнопка «Stop». Лише kill процесу не допоможе: у plist стоїть KeepAlive, і macOS через 30 секунд запустить worker знову. Незавершені завдання після наступного старту повертаються в чергу.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>launchctl bootout "gui/$(id -u)/com.konspekty.worker"</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Перезапустити після правки коду</h4><span class="badge no">Не проверялось, выполнять самому</span></div><p class="cmd-desc s">Те саме, що кнопка «Restart»: ключ -k спочатку вбиває працюючий процес, потім запускає знову. Робіть після будь-якої зміни worker.py, інших файлів у worker/ і файлу .env.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>launchctl kickstart -k "gui/$(id -u)/com.konspekty.worker"</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Перезапустити, якщо змінювали файл plist</h4><span class="badge no">Не проверялось, выполнять самому</span></div><p class="cmd-desc s">kickstart не перечитує plist. Після змін у com.konspekty.worker.plist треба вимкнути і ввімкнути службу заново.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>launchctl bootout "gui/$(id -u)/com.konspekty.worker"
+launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.konspekty.worker.plist"</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Перевірити код перед перезапуском</h4><span class="badge ok">Проверено на этом Mac (только чтение)</span></div><p class="cmd-desc s">Перевіряє, що в worker.py немає синтаксичної помилки. Тиша і слово «OK» означає, що можна перезапускати. Нічого не запускає і не записує.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>P="$HOME/Projects/Конспекти"
+/opt/homebrew/bin/python3 -c 'import ast,sys; ast.parse(open(sys.argv[1], encoding="utf-8").read()); print("OK")' "$P/worker/worker.py"</code></pre></div></div>
+<h3 class="s">4. Налаштування .env (без значень)</h3>
+<p class="s">Файл worker/.env лежить поряд з worker.py, права 600 (читає тільки власник), він не потрапляє в git. Шаблон без значень: worker/.env.example. Значення тут не показуємо. Після будь-якої зміни .env worker треба перезапустити.</p>
+<ul><li class="s"><b>EMAIL, PASSWORD</b> — обліковий запис, під яким worker входить у Supabase (той самий, що на сайті).</li><li class="s"><b>YT_COOKIES_BROWSER</b> — з якого браузера yt-dlp бере cookies YouTube (потрібен Chrome із входом у YouTube).</li><li class="s"><b>LOCAL_SUMMARY</b> — 1 або 0: чи дозволено писати конспект локальною моделлю Ollama.</li><li class="s"><b>LLM_LOAD</b> — навантаження локальної моделі у відсотках (за замовчуванням 80).</li><li class="s"><b>MULTIUSER</b> — 1: режим «багато користувачів» (власники конспектів, права на видалення).</li></ul>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Відкрити .env у текстовому редакторі</h4><span class="badge path">Путь проверен, не запускалось</span></div><p class="cmd-desc s">Відкриває файл у TextEdit. Нікому не показуйте екран з цим файлом. Закрийте без зайвих змін.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>P="$HOME/Projects/Конспекти"
+open -e "$P/worker/.env"</code></pre></div></div>
+<h3 class="s">5. Якщо не стартує</h3>
+<ul><li class="s"><b>Не запущена Ollama</b> — потрібна тільки в режимі LOCAL_SUMMARY=1. Перевірка і запуск нижче. Зараз Ollama працює, в ній лише модель qwen3:14b, а worker за замовчуванням шукає qwen2.5:7b: або виставити OLLAMA_MODEL=qwen3:14b в .env, або завантажити qwen2.5:7b.</li><li class="s"><b>Немає інтернету або входу</b> — у лозі рядки «pass failed: … nodename nor servname provided, or not known» (немає мережі) або «pass failed: POST /auth/v1/token … 400» (невірні EMAIL або PASSWORD в .env). Worker сам повторює спробу щохвилини.</li><li class="s"><b>Cookies браузера для YouTube</b> — якщо YouTube просить підтвердити, що ви не робот, відкрийте Chrome, увійдіть у YouTube, перевірте YT_COOKIES_BROWSER в .env. macOS може попросити доступ до Звʼязки ключів: дозвольте.</li><li class="s"><b>Немає файлу .env</b> — worker одразу виходить із текстом «No worker/.env file». Скопіюйте .env.example у .env і заповніть.</li><li class="s"><b>Помилка в коді</b> — служба стартує і падає знову й знову (пауза 30 с). Дивіться кінець логу і перевірте синтаксис командою вище.</li></ul>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Ollama відповідає?</h4><span class="badge ok">Проверено на этом Mac (только чтение)</span></div><p class="cmd-desc s">Має надрукувати «Ollama is running». Порожньо або помилка означає, що Ollama не запущена.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>curl -s -m 3 http://localhost:11434</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Які моделі встановлені</h4><span class="badge ok">Проверено на этом Mac (только чтение)</span></div><p class="cmd-desc s">Список моделей Ollama. Зараз у списку є qwen3:14b.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>ollama list</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Запустити Ollama</h4><span class="badge no">Не проверялось, выполнять самому</span></div><p class="cmd-desc s">Ollama на цьому Mac встановлена через Homebrew. Або службою (працює у фоні й після перезавантаження), або вручну в окремому вікні Терміналу (вікно не закривати).</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>brew services start ollama
+ollama serve</code></pre></div></div>
+
+<div class="cmd"><div class="cmd-head"><h4 class="s">Чи є інтернет і чи живий сайт</h4><span class="badge ok">Проверено на этом Mac (только чтение)</span></div><p class="cmd-desc s">Має надрукувати «HTTP/2 200».</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>curl -sI -m 8 https://mbahnii.github.io/konspekty/ | head -n 1</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Перевірити cookies YouTube вручну</h4><span class="badge no">Не проверялось, выполнять самому</span></div><p class="cmd-desc s">Підставте своє посилання замість ПОСИЛАННЯ. Має надрукувати назву відео. Скачування не відбувається.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>yt-dlp --cookies-from-browser chrome --skip-download --print title "ПОСИЛАННЯ"</code></pre></div></div></div></section>
+<section class="page" id="p-other" data-page="other" hidden><div class="eyebrow">4</div><h1 class="s">Інші команди</h1><div class="panel active" data-tab="main"><div class="note s">Усі команди з розділу працюють з теки проєкту. Перший рядок P=... задає шлях до проєкту, щоб не писати його щоразу. Команди, які щось змінюють (збирають дані, роблять commit і push), перед захистом краще не запускати: worker робить це сам.</div>
+<h3 class="s">Сайт</h3>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Відкрити живий сайт</h4><span class="badge ok">Проверено на этом Mac (только чтение)</span></div><p class="cmd-desc s">Відкриває опублікований сайт у браузері.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>open https://mbahnii.github.io/konspekty/</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Запустити сайт локально</h4><span class="badge no">Не проверялось, выполнять самому</span></div><p class="cmd-desc s">Спочатку збирає дані з output/ (скрипт build-data.mjs перезаписує app/public/data), потім запускає Vite. Адреса: http://localhost:5173. Зупинити: Ctrl+C.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>P="$HOME/Projects/Конспекти"
+cd "$P/app" &amp;&amp; npm run dev</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Зібрати сайт</h4><span class="badge no">Не проверялось, выполнять самому</span></div><p class="cmd-desc s">Збирає готовий сайт у папку app/dist (так само, як робить GitHub Actions при push).</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>P="$HOME/Projects/Конспекти"
+cd "$P/app" &amp;&amp; npm run build</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Подивитись зібраний сайт</h4><span class="badge no">Не проверялось, выполнять самому</span></div><p class="cmd-desc s">Показує зібраний сайт локально (після npm run build). Зупинити: Ctrl+C.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>P="$HOME/Projects/Конспекти"
+cd "$P/app" &amp;&amp; npm run preview</code></pre></div></div>
+<h3 class="s">Тести</h3>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Тести сайту</h4><span class="badge no">Не проверялось, выполнять самому</span></div><p class="cmd-desc s">Запускає всі файли tests/*.test.mjs через node --test (9 файлів: unit, integration, lib, rich, i18n, css, rules, telegram-fn, safe-summary).</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>P="$HOME/Projects/Конспекти"
+cd "$P/app" &amp;&amp; npm test</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Тести worker</h4><span class="badge no">Не проверялось, выполнять самому</span></div><p class="cmd-desc s">Запускає Python-тести з теки tests/ у корені проєкту (перевірка чекера конспектів, конвеєра, правил, функцій worker). У курсовій згадано файл test_pipeline.py.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>P="$HOME/Projects/Конспекти"
+cd "$P" &amp;&amp; python3 -m unittest tests/test_pipeline.py</code></pre></div></div>
+<h3 class="s">Публікація даних вручну</h3>
+<p class="s">Зазвичай це робить сам worker: збирає дані, коммітить тільки папку public/data з повідомленням «Update notes» і пушить. Вручну потрібно лише якщо worker вимкнений. У теці app є й інші незакомічені зміни коду: тому додавати тільки public/data, як нижче, і ніколи «git add -A» без шляху.</p>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Що змінилось у git</h4><span class="badge ok">Проверено на этом Mac (только чтение)</span></div><p class="cmd-desc s">Показує файли, що змінились. Тільки читає.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>P="$HOME/Projects/Конспекти"
+git -C "$P/app" status --short | head -n 20</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Зібрати дані і запушити тільки дані</h4><span class="badge no">Не проверялось, выполнять самому</span></div><p class="cmd-desc s">Збирає public/data, додає тільки цю теку, коммітить і пушить у main. GitHub Actions сам опублікує сайт (1–2 хвилини). Якщо нічого не змінилось, commit просто скаже «nothing to commit».</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>P="$HOME/Projects/Конспекти"
+cd "$P/app" &amp;&amp; node scripts/build-data.mjs &amp;&amp; git add -A public/data &amp;&amp; git commit -q -m "Update notes" -- public/data &amp;&amp; git push</code></pre></div></div>
+<h3 class="s">Ollama і модель</h3>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Чи працює Ollama</h4><span class="badge ok">Проверено на этом Mac (только чтение)</span></div><p class="cmd-desc s">Має надрукувати «Ollama is running».</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>curl -s -m 3 http://localhost:11434</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Список моделей (через API)</h4><span class="badge ok">Проверено на этом Mac (только чтение)</span></div><p class="cmd-desc s">Те саме, що ollama list, але так, як це робить worker (адреса /api/tags).</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>curl -s -m 3 http://localhost:11434/api/tags</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Швидкий тест моделі</h4><span class="badge no">Не проверялось, выполнять самому</span></div><p class="cmd-desc s">Ставить моделі одне питання. Перша відповідь повільна, бо модель завантажується в пам'ять. Вийти: Ctrl+D.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>ollama run qwen3:14b "Скажи одне слово: привіт"</code></pre></div></div>
+<h3 class="s">Ручний запуск worker у Терміналі</h3>
+<p class="s">Потрібен, коли хочете бачити весь вивід у вікні. Спочатку зупиніть службу, інакше запрацюють два worker одночасно. Вийти зі скрипта: Ctrl+C. Потім увімкніть службу назад.</p>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Один прохід по черзі та вихід</h4><span class="badge no">Не проверялось, выполнять самому</span></div><p class="cmd-desc s">Прапор --once: worker перевіряє чергу один раз і завершується. Спочатку зупиніть службу (розділ 3).</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>P="$HOME/Projects/Конспекти"
+/opt/homebrew/bin/python3 "$P/worker/worker.py" --once</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Постійний запуск у вікні</h4><span class="badge no">Не проверялось, выполнять самому</span></div><p class="cmd-desc s">Працює, поки відкрите вікно. Перевірка черги раз на хвилину (параметр --every 60 за замовчуванням).</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>P="$HOME/Projects/Конспекти"
+/opt/homebrew/bin/python3 "$P/worker/worker.py"</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Обробити одне відео вручну</h4><span class="badge no">Не проверялось, выполнять самому</span></div><p class="cmd-desc s">Скачує текст і кадри в output/ без черги. Прапор --force переробляє вже оброблене. Конспект після цього пише модель окремо.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>P="$HOME/Projects/Конспекти"
+cd "$P" &amp;&amp; python3 yt2txt.py "ПОСИЛАННЯ" --force</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Не дати Mac заснути на час демо</h4><span class="badge build">Синтаксис проверен, не запускалось</span></div><p class="cmd-desc s">Тримає Mac і дисплей увімкненими, поки команда працює. Зупинити: Ctrl+C.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>caffeinate -d -i</code></pre></div></div></div></section>
+<section class="page" id="p-demo" data-page="demo" hidden><div class="eyebrow">5</div><h1 class="s">Що показати на захисті</h1><div class="panel active" data-tab="main"><h3 class="s">Підготовка (за годину до захисту)</h3>
+<ol><li class="s">Mac на зарядці, інтернет є. Для запасу: команда caffeinate -d -i у окремому вікні Терміналу (див. розділ 4).</li><li class="s">Перевірити worker: pgrep -fl worker.py та tail -n 30 лог. Має бути «queue is empty». Краще відкрити програму Konspekty Worker.app: зелений кружок.</li><li class="s">Відкрити сайт https://mbahnii.github.io/konspekty/ і увійти в акаунт. Індикатор синхронізації має стати зеленим. Без входу посилання не дійде до ноутбука.</li><li class="s">Вибрати КОРОТКЕ відео (2–5 хвилин) з субтитрами, якого ще нема в архіві, інакше сайт скаже «Це відео вже на сайті». Посилання заздалегідь скопіювати.</li><li class="s">Один раз зробити пробний запуск з цим самим відео за день до захисту і запам'ятати, скільки він триває. За старим логом: завантаження близько 1,5 хвилини, написання конспекту ще 4–5 хвилин. Якщо часу мало, покажіть готовий конспект і поясніть.</li><li class="s">Запасний варіант: відкрити заздалегідь один готовий конспект у сусідній вкладці.</li></ol>
+<h3 class="s">Сценарій демо</h3>
+<ol><li class="s">Відкрити сайт. Сказати: «Це архів конспектів відео. Кожен запис заняття перетворений на структурований конспект». Показати список відео, відкрити один конспект: вкладки «Головне», «Конспект», «Інструкції», «Терміни», «На потім»; стрічка кадрів; кнопку копіювання в інструкціях.</li><li class="s">Показати пошук: у пілюлі внизу ввести термін із конспекту. Сказати: «Пошук іде по розділах, термінах та інструкціях усіх конспектів. Він працює в браузері, тому миттєвий і без мережі».</li><li class="s">Додати відео: «Додати відео», вставити посилання, показати обкладинку з назвою. Сказати: «Сайт статичний, сервера в нього немає. Він тільки кладе посилання в чергу в хмарі Supabase».</li><li class="s">Показати чергу в пілюлі: статус «у черзі», потім «обробляється». Сказати: «Обробка триває хвилини, тому потрібна черга: сайт не чекає, а працює далі».</li><li class="s">Показати ноутбук: вікно Konspekty Worker.app (або tail -f лог). Сказати: «Це worker. Він отримав сигнал від хмари, завантажує текст відео, вибирає кадри і просить модель написати конспект». Показати в лозі рядки: рядок зі знаком ▶, «DONE», «done (via database)».</li><li class="s">Зачекати, поки статус стане «готово», і відкрити новий конспект. Сказати: «Конспект опублікований у базі і копією в GitHub; сайт оновився сам».</li><li class="s">За бажанням: вимкнути інтернет і показати, що відкритий конспект читається без мережі (PWA, Service Worker).</li><li class="s">Завершити коротко: що вирішено (автоматичний конспект + архів + пошук), чесні обмеження (ноутбук має бути ввімкнений; модель може помилятись), що далі (документи, ролі викладача, серверний пошук).</li></ol>
+<div class="note s">Якщо демо зависло: не нервуйте, скажіть «обробка залежить від довжини відео і швидкості моделі» і покажіть готовий конспект із запасної вкладки. Лог із помилкою теж корисно показати: це доводить, що система не падає (рядок «pass failed» і повтор спроби).</div></div></section>
+<section class="page" id="p-qa" data-page="qa" hidden><div class="eyebrow">6</div><h1 class="s">Питання комісії</h1><div class="panel active" data-tab="main"><div class="qa-bar"><span class="muted">Нажмите на вопрос, чтобы увидеть ответ.</span><button class="btn all-answers" type="button" data-state="hidden">Показать все ответы</button></div><div class="qa-list">
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чому обрано саме такий стек: React, Supabase, Python?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Сайт на React + Vite: готовий односторінковий застосунок, який легко зробити PWA. Supabase дає безкоштовно базу PostgreSQL, вхід і правила доступу RLS без власного сервера. Python потрібен для worker, бо всі інструменти для відео (yt-dlp, ffmpeg, Whisper) зручно викликати саме з нього. GitHub Pages безкоштовно хостить статичний сайт.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Навіщо потрібні черга і worker, чому не обробляти відразу на сайті?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Обробка відео триває хвилини і потребує важких програм (завантаження, розпізнавання мови, модель). У браузері чи на безкоштовному хостингу це не виконати. Тому сайт швидко кладе посилання в чергу, а worker на ноутбуці забирає його, обробляє і міняє статус. Сайт за цей час не блокується.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як worker дізнається про нове посилання?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Є два способи. Основний: «живе» з'єднання з хмарою (Realtime), сайт «дзвонить», і worker просинається за долі секунди. Запасний: раз на хвилину worker сам перевіряє чергу. У лозі це видно: «[link] connected» і «queue is empty».</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що буде, якщо worker впаде або ноутбук перезавантажиться?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Службу запускає launchd: RunAtLoad запускає її при вході в систему, KeepAlive перезапускає після падіння (пауза 30 секунд). Завдання, які були в обробці, при старті повертаються в чергу. Помилка в одному відео не зупиняє службу, а лише ставить йому статус «помилка».</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як забезпечена безпека?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Пароль і email worker лежать у worker/.env (права 600, файл в .gitignore, а сама тека worker/ взагалі поза репозиторієм сайту). У код сайту потрапляє тільки публічний (publishable) ключ Supabase: він безпечний, бо доступ обмежують правила RLS, за якими кожен бачить тільки свої рядки (user_id = auth.uid()). Вхід за email і паролем, також Google, GitHub, Telegram. Гість без акаунта може додати 1 відео на день. Не називайте значення паролів і ключів на захисті.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Хто може користуватись платформою: чи закрита реєстрація?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">У курсовій описано три типи: гість (тільки читання), користувач (додає відео, прогрес синхронізується) і адміністратор (керує службою). У коді сайту вже є форма реєстрації з кодом підтвердження та вхід через Google, GitHub, Telegram. Перед захистом перевірте в налаштуваннях Supabase (розділ Authentication), чи реєстрація відкрита, і відповідайте за фактом.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як зроблено пошук?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Пошук виконується на стороні клієнта: сайт завантажує індекс і конспекти, і шукає по розділах, термінах та інструкціях. Для десятків і сотень конспектів цього достатньо, він миттєвий і працює без мережі. Для великих архівів планується повнотекстовий пошук на сервері (PostgreSQL FTS).</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як працює офлайн-режим (PWA)?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Плагін vite-plugin-pwa (Workbox) створює Service Worker. Файли сайту кешуються при встановленні. Дані конспектів беруться спочатку з мережі, а без інтернету з кешу. Кадри беруться спочатку з кешу, бо вони не змінюються. Зміни (відмітки, прогрес) зберігаються локально і синхронізуються пізніше.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як модель створює конспект і як перевіряється якість?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Спочатку отримуємо текст: субтитри мовою відео, а якщо їх немає, то розпізнає мову Whisper. Потім модель пише summary.json за правилами з FORMAT.md і WRITING.md. Скрипт check_summary.py автоматично перевіряє формат (поля, час, мову). Якщо перевірка не пройдена, файл відкидається (summary.bad.json) і конспект переробляється.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Модель може помилятися. Що ви з цим робите?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Так, може. Тому є перевірка формату, а якщо конспект писала локальна модель, то на сторінці відео показується плашка «Чернетка конспекту (назва моделі) — можливі неточності». Будь-який конспект можна переробити пунктом меню «Обробити заново». Кадри та посилання на момент відео допомагають швидко звірити з оригіналом.</p></div></div></div>
+
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чому обробка йде на ноутбуці, а не в хмарі?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Так безкоштовно: безкоштовні хмарні тарифи не тягнуть завантаження відео, Whisper і модель. До того ж на ноутбуці є потрібні програми і cookies браузера для YouTube. Мінус: ноутбук має бути ввімкнений і з інтернетом. Перенесення worker на сервер вказане в планах.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як ви тестували платформу?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Автоматично: 9 файлів тестів сайту (npm test, node --test) і 4 файли тестів worker та чекера конспектів (Python unittest). Ручне тестування на телефонах і системне: робота в режимі «в літаку», відновлення після перезапуску ноутбука, захист від публікації урізаної збірки. У записці: тести знайшли дефект у розборі субтитрів і чотири дефекти інтерфейсу, всі виправлені.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що буде, якщо публікація зламає сайт?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Є захист: якщо після збірки даних відео стало менше, ніж було, публікація скасовується (рядок «the build looks empty»). Коммітяться тільки дані (public/data), а не код. Сайт збирає GitHub Actions, тож його легко відкотити через git.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чим готовий проєкт відрізняється від формулювання теми?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">У темі: документи, презентації, PDF, ролі студент/викладач/адміністратор, прив'язка до дисципліни, викладача, групи. У проєкті: матеріал — відео за посиланням і фото конспектів (з розпізнаванням тексту), конспект із розділами, термінами й інструкціями, пошук, прогрес, PWA. Документи, роль викладача і модерація — у планах. Суть теми (архів і пошук навчальних матеріалів) збережена.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чому саме launchd, а не просто запуск скрипта?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">launchd — штатний менеджер служб macOS. Він сам запускає worker при вході, перезапускає після падіння, пише вивід у лог і не залежить від відкритого вікна Терміналу. Керування простим: bootstrap, bootout, kickstart.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чому конспекти зберігаються і в базі, і в GitHub?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">База Supabase головна: звідти сайт бере свіжі дані. Копія у вигляді файлів у репозиторії (public/data) потрібна як запасна на випадок недоступності бази, а також для офлайн-режиму. Приватні конспекти в публічну копію не мають потрапляти.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чого ви навчились і що можна покращити?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Навчився: проєктувати систему з кількох частин, працювати з Supabase і правилами RLS, робити PWA, писати фонову службу, тестувати і публікувати через GitHub Actions. Покращити: завантаження документів і презентацій, OCR фото дошки як окремий потік, ролі викладача і модератора, спільні архіви груп, серверний повнотекстовий пошук, перенесення worker на сервер.</p></div></div></div>
+</div></div></section>
+<section class="page" id="p-trouble" data-page="trouble" hidden><div class="eyebrow">7</div><h1 class="s">Якщо щось зламалось</h1><div class="panel active" data-tab="main"><div class="note s">Спершу відкрийте програму Konspekty Worker.app або виконайте pgrep -fl worker.py: це відповідає на питання «worker живий?». Потім дивіться кінець логу.</div>
+<h3 class="s">Симптом і що робити</h3>
+<ul><li class="s"><b>Посилання додав, статус вічно «у черзі»</b> — Worker вимкнений, Mac спить або нема інтернету. Перевірте pgrep, кінець логу. Запустіть службу (розділ 3). Після старту worker сам підбере чергу.</li><li class="s"><b>Статус «помилка» у черзі</b> — Подивіться в лог рядок «error:». Часті причини: YouTube просить cookies (перевірте YT_COOKIES_BROWSER і вхід у YouTube в Chrome), посилання не на відео. Видаліть заявку й додайте знову, або виберіть «Обробити заново».</li><li class="s"><b>Відео завантажене, а конспекту немає</b> — У лозі «waiting for notes»: модель недоступна або перевірка формату не пройшла. Подивіться «check failed» в лозі.</li><li class="s"><b>Конспект є в output/, а на сайті нема</b> — Публікація не пройшла. У лозі «publishing failed» або «waiting for the site to update». Перевірте GitHub Actions у репозиторії; за потреби запустіть публікацію вручну (розділ 4).</li><li class="s"><b>Сайт показує порожній список</b> — Спершу перевірте інтернет. Якщо база недоступна, сайт може брати запасну копію з GitHub. Оновіть сторінку (кнопка «Оновити»).</li><li class="s"><b>Індикатор синхронізації сірий</b> — Ви не увійшли. Натисніть «Увійти». Без входу посилання не дійдуть до ноутбука.</li><li class="s"><b>Служба не стартує, лог не росте</b> — Перевірте, що plist існує і правильний (plutil -lint), і що шлях до worker.py в ньому вірний. Перевірте синтаксис worker.py (розділ 3). Подивіться launchctl print.</li><li class="s"><b>Програма Worker показує помаранчеву смужку</b> — Код worker змінився після запуску. Натисніть «Restart».</li><li class="s"><b>Два worker одночасно</b> — Ви запустили скрипт вручну, не зупинивши службу. Зупиніть ручний (Ctrl+C), залиште службу. pgrep покаже кілька процесів.</li><li class="s"><b>«Bootstrap failed: 5» при запуску</b> — Служба вже завантажена. Використайте kickstart -k для перезапуску або bootout, а потім bootstrap.</li><li class="s"><b>У лозі «pass failed: … nodename nor servname»</b> — Немає інтернету або DNS. Нічого робити не треба: worker повторить спробу, коли мережа повернеться.</li><li class="s"><b>У лозі «pass failed: POST /auth/v1/token … 400»</b> — Невірні EMAIL або PASSWORD в .env, або акаунт видалено. Виправте .env і перезапустіть службу.</li><li class="s"><b>«git push» не проходить</b> — Перевірте інтернет і вхід у GitHub (gh auth status). У лозі буде «publishing failed». Якщо в app є свої незапушені коміти коду, worker свої дані тримає локально й пише «waiting for a manual push».</li></ul>
+<h3 class="s">Аварійний мінімум</h3>
+<ol><li class="s">Відкрити Konspekty Worker.app, натиснути «Restart».</li><li class="s">Не допомогло: подивитись tail -n 30 у лозі, прочитати останні рядки.</li><li class="s">Нічого не допомагає перед самим захистом: показати готові конспекти на сайті, розповісти схему (розділ 2) і показати лог як доказ, що служба працювала.</li></ol>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Перевірити файл служби</h4><span class="badge ok">Проверено на этом Mac (только чтение)</span></div><p class="cmd-desc s">Мовчки друкує «OK», якщо файл plist без помилок. Тільки читає.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>plutil -lint "$HOME/Library/LaunchAgents/com.konspekty.worker.plist"</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Статус GitHub (чи можна пушити)</h4><span class="badge no">Не проверялось, выполнять самому</span></div><p class="cmd-desc s">Показує, під яким акаунтом ви увійшли в GitHub CLI. Це лише читання.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>gh auth status</code></pre></div></div></div></section>
+</div></main>
+<script>
+(function(){
+  var pages = document.querySelectorAll('.page');
+  var navItems = document.querySelectorAll('.nav-item');
+  var body = document.body;
+  var current = null;
+
+  function showPage(id, tab, noScroll){
+    var target = document.getElementById('p-' + id) || document.getElementById('p-overview');
+    id = target.getAttribute('data-page');
+    if (current !== target){
+      pages.forEach(function(p){ p.hidden = (p !== target); });
+      current = target;
+      // повторный запуск анимации
+      target.style.animation = 'none'; void target.offsetWidth; target.style.animation = '';
+    }
+    navItems.forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-page') === id); });
+    if (tab) showTab(target, tab);
+    if (!noScroll) window.scrollTo({top:0});
+    body.classList.remove('nav-open');
+    return target;
+  }
+  function showTab(page, tab){
+    var tabs = page.querySelectorAll('.tab');
+    if (!tabs.length) return;
+    var found = false;
+    tabs.forEach(function(t){ if (t.getAttribute('data-tab') === tab) found = true; });
+    if (!found) tab = tabs[0].getAttribute('data-tab');
+    tabs.forEach(function(t){ t.classList.toggle('active', t.getAttribute('data-tab') === tab); });
+    page.querySelectorAll('.panel').forEach(function(p){
+      var on = p.getAttribute('data-tab') === tab;
+      if (on && !p.classList.contains('active')){ p.classList.add('active'); p.style.animation='none'; void p.offsetWidth; p.style.animation=''; }
+      else if (!on) p.classList.remove('active');
+    });
+  }
+  function route(){
+    var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    var parts = h.split('/');
+    showPage(parts[0] || 'overview', parts[1], true);
+    window.scrollTo({top:0});
+  }
+  window.addEventListener('hashchange', route);
+
+  // вкладки
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      var page = t.closest('.page');
+      showTab(page, t.getAttribute('data-tab'));
+      history.replaceState(null, '', '#' + page.getAttribute('data-page') + '/' + t.getAttribute('data-tab'));
+    });
+  });
+
+  // ответы
+  function setQA(qa, open){
+    qa.classList.toggle('open', open);
+    qa.querySelector('.q').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  document.querySelectorAll('.qa .q').forEach(function(b){
+    b.addEventListener('click', function(){ var qa = b.closest('.qa'); setQA(qa, !qa.classList.contains('open')); syncAll(qa.closest('.panel')); });
+  });
+  function syncAll(panel){
+    var all = panel.querySelectorAll('.qa'), open = panel.querySelectorAll('.qa.open');
+    panel.querySelectorAll('.all-answers').forEach(function(btn){
+      var allOpen = all.length && open.length === all.length;
+      btn.setAttribute('data-state', allOpen ? 'shown' : 'hidden');
+      btn.textContent = allOpen ? 'Скрыть все ответы' : 'Показать все ответы';
+    });
+  }
+  document.querySelectorAll('.all-answers').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var panel = btn.closest('.panel');
+      var show = btn.getAttribute('data-state') !== 'shown';
+      panel.querySelectorAll('.qa').forEach(function(qa){ setQA(qa, show); });
+      syncAll(panel);
+    });
+  });
+
+  // копирование
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false; try { ok = document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+  function doCopy(text){
+    if (navigator.clipboard && window.isSecureContext !== false && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var code = b.parentNode.querySelector('code').textContent;
+      doCopy(code).then(function(ok){
+        b.textContent = ok ? 'Скопировано' : 'Не вышло: выделите вручную';
+        b.classList.toggle('done', !!ok);
+        setTimeout(function(){ b.textContent = 'Копировать'; b.classList.remove('done'); }, 1800);
+      });
+    });
+  });
+
+  // меню на телефоне
+  document.getElementById('burger').addEventListener('click', function(){ body.classList.toggle('nav-open'); });
+  document.getElementById('scrim').addEventListener('click', function(){ body.classList.remove('nav-open'); });
+  navItems.forEach(function(a){ a.addEventListener('click', function(){ body.classList.remove('nav-open'); }); });
+
+  // поиск
+  var index = [];
+  function norm(s){ return s.toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' '); }
+  var pageTitles = {};
+  pages.forEach(function(p){
+    var h = p.querySelector('h1'), e = p.querySelector('.eyebrow');
+    pageTitles[p.getAttribute('data-page')] = (e ? e.textContent + '. ' : '') + h.textContent;
+  });
+  document.querySelectorAll('.page .s').forEach(function(el){
+    var text = el.textContent.replace(/\s+/g,' ').trim();
+    if (!text) return;
+    var page = el.closest('.page'), panel = el.closest('.panel');
+    var tabId = panel ? panel.getAttribute('data-tab') : 'main';
+    var tabLabel = '';
+    if (panel && tabId !== 'main'){
+      var tb = page.querySelector('.tab[data-tab="' + tabId + '"]'); tabLabel = tb ? tb.textContent : '';
+    }
+    var ans = el.classList.contains('a-text') ? el.closest('.qa').querySelector('.q-text').textContent : '';
+    index.push({el: el, text: text, n: norm(text + ' ' + ans), page: page.getAttribute('data-page'), tab: tabId, tabLabel: tabLabel});
+  });
+  var q = document.getElementById('q'), res = document.getElementById('results'), box = document.getElementById('searchBox');
+  function esc(s){ return s.replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+  function snippet(text, words){
+    var n = norm(text), pos = -1;
+    for (var i=0;i<words.length;i++){ var p = n.indexOf(words[i]); if (p >= 0 && (pos < 0 || p < pos)) pos = p; }
+    if (pos < 0) pos = 0;
+    var start = Math.max(0, pos - 50), end = Math.min(text.length, pos + 130);
+    var s = text.slice(start, end);
+    var out = esc(s);
+    words.forEach(function(w){
+      if (!w) return;
+      var re = new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi');
+      out = out.replace(re, '<mark>$1</mark>');
+    });
+    return (start > 0 ? '…' : '') + out + (end < text.length ? '…' : '');
+  }
+  function search(){
+    var val = norm(q.value.trim());
+    box.classList.toggle('has', !!val);
+    if (val.length < 2){ res.classList.remove('show'); res.innerHTML=''; return; }
+    var words = val.split(' ').filter(Boolean);
+    var hits = index.filter(function(it){ return words.every(function(w){ return it.n.indexOf(w) >= 0; }); });
+    var html = '<div class="head">Найдено: ' + hits.length + (hits.length > 40 ? ' (показаны первые 40)' : '') + '</div>';
+    if (!hits.length) html += '<div class="none">Ничего не найдено. Попробуйте другое слово или его часть.</div>';
+    hits.slice(0, 40).forEach(function(h, i){
+      html += '<button class="res" type="button" data-i="' + index.indexOf(h) + '"><div class="where">' + esc(pageTitles[h.page]) + (h.tabLabel ? ' → ' + esc(h.tabLabel) : '') + '</div><div class="snip">' + snippet(h.text, words) + '</div></button>';
+    });
+    res.innerHTML = html; res.classList.add('show');
+  }
+  q.addEventListener('input', search);
+  q.addEventListener('focus', function(){ if (q.value.trim().length >= 2) search(); });
+  document.getElementById('clr').addEventListener('click', function(){ q.value=''; search(); q.focus(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ res.classList.remove('show'); q.blur(); body.classList.remove('nav-open'); } });
+  document.addEventListener('click', function(e){ if (!box.contains(e.target)) res.classList.remove('show'); });
+  res.addEventListener('click', function(e){
+    var b = e.target.closest('.res'); if (!b) return;
+    var it = index[+b.getAttribute('data-i')];
+    location.hash = '#' + it.page + (it.tab !== 'main' ? '/' + it.tab : '');
+    showPage(it.page, it.tab !== 'main' ? it.tab : null, true);
+    var qa = it.el.closest('.qa'); if (qa) setQA(qa, true);
+    res.classList.remove('show');
+    setTimeout(function(){
+      var r = it.el.getBoundingClientRect();
+      window.scrollTo({top: window.pageYOffset + r.top - 150, behavior: 'smooth'});
+      var tgt = qa || it.el.closest('li,p,.cmd,pre') || it.el;
+      tgt.classList.remove('flash'); void tgt.offsetWidth; tgt.classList.add('flash');
+    }, 120);
+  });
+  window.__ksSearch = {count: function(v){ q.value = v; search(); return res.querySelectorAll('.res').length; }};
+
+  route();
+})();
+</script>
+</body>
+</html>
