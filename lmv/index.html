@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Людино-машинна взаємодія: ЛР1–ЛР8</title>
+<title>Людино-машинна взаємодія: ЛР1–ЛР10</title>
 <style>
 :root{
   --bg:#f6f7fb; --card:#ffffff; --ink:#1d2433; --muted:#5d667a; --line:#e3e6ee;
@@ -142,12 +142,25 @@ pre.code{margin:0;background:#12182b;color:#e8ecf8;border-radius:10px;padding:12
   .copy{top:6px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Розбір коду */
+.panel h3.s{margin:26px 0 8px;font-size:17px}
+.hc{color:#7f8bab;font-style:italic}.hs{color:#a5e3a0}.hk{color:#c4a3ff}.hn{color:#ffc27a}.ht{color:#7cc7ff}
+code.ic{font:12.5px var(--mono);background:var(--brand-l);color:var(--brand-d);border-radius:5px;padding:1px 5px;white-space:nowrap}
+.lc{margin:12px 0 14px}
+.lc-head{font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 6px;font-family:var(--mono)}
+pre.diagram{margin:12px 0;background:#f2f5fd;border:1px dashed #b9c6ee;border-radius:10px;padding:12px 14px;overflow-x:auto;font:12.5px/1.5 var(--mono);color:#24304d;white-space:pre}
+.say{margin:14px 0 6px;background:var(--ok-l);border-left:4px solid var(--ok);border-radius:0 10px 10px 0;padding:8px 14px}
+.say-head{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ok);margin-bottom:2px}
+.say p{margin:0}
+ul.steps{margin:8px 0 12px;padding-left:20px}ul.steps li{margin:4px 0}
+@media (max-width:820px){code.ic{white-space:normal;word-break:break-word}}
 .lang{flex:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-decoration:none;font-weight:600;color:var(--brand-d);background:#fff}.lang:hover{background:var(--brand-l)}</style>
 </head>
 <body>
 <header class="top">
   <button class="burger" id="burger" type="button" aria-label="Меню"><span></span></button>
-  <div class="brand">Людино-машинна взаємодія: ЛР1–ЛР8<small>Багній М.С., ПІ-231</small></div>
+  <div class="brand">Людино-машинна взаємодія: ЛР1–ЛР10<small>Багній М.С., ПІ-231</small></div>
   <div class="search" id="searchBox">
     <input id="q" type="search" placeholder="Поиск по всему тексту..." autocomplete="off" aria-label="Search">
     <button class="clear" id="clr" type="button" aria-label="Clear">✕</button>
@@ -168,13 +181,15 @@ pre.code{margin:0;background:#12182b;color:#e8ecf8;border-radius:10px;padding:12
 <a href="#lr6" class="nav-item" data-page="lr6"><span class="nl">ЛР6</span><span class="ns">React: компоненти, state і props</span></a>
 <a href="#lr7" class="nav-item" data-page="lr7"><span class="nl">ЛР7</span><span class="ns">React: стилі за макетом Figma</span></a>
 <a href="#lr8" class="nav-item" data-page="lr8"><span class="nl">ЛР8</span><span class="ns">REST API ломбарду</span></a>
+<a href="#lr9" class="nav-item" data-page="lr9"><span class="nl">ЛР9</span><span class="ns">React + Redux: сайт ломбарду</span></a>
+<a href="#lr10" class="nav-item" data-page="lr10"><span class="nl">ЛР10</span><span class="ns">Next.js: сайт ломбарду</span></a>
 <div class="nav-group">Допомога</div>
 <a href="#faq" class="nav-item" data-page="faq"><span class="nl">Часті питання</span><span class="ns"></span></a>
 <a href="#trouble" class="nav-item" data-page="trouble"><span class="nl">Якщо не запускається</span><span class="ns"></span></a>
 </nav>
 <div class="scrim" id="scrim"></div>
 <main><div class="wrap" id="wrap">
-<section class="page" id="p-overview" data-page="overview" hidden><h1 class="s">Загальна картина</h1><div class="panel active" data-tab="main"><p class="s">Студент: Багній М.С., ПІ-231. Предмет: «Людино-машинна взаємодія». Вариант 2.</p><p class="s">Сайт — шпаргалка для защиты. Каждая лабораторная работа ЛР1–ЛР8 описана на отдельной странице: о чём работа, как устроен код, ключевые понятия, что показать преподавателю, вопросы с ответами и команды запуска. Слева меню, сверху поиск по всему тексту.</p><p class="s">Несмотря на название предмета, вся практика — это JavaScript: Node.js, TypeScript, парсер, Telegram-бот, React и REST API.</p><h3 class="s">Как связаны работы</h3><pre class="diagram s">  ЛР1  Node.js: файлы, ввод, циклы, массивы, регулярки (6 задач)
+<section class="page" id="p-overview" data-page="overview" hidden><h1 class="s">Загальна картина</h1><div class="panel active" data-tab="main"><p class="s">Студент: Багній М.С., ПІ-231. Предмет: «Людино-машинна взаємодія». Вариант 2.</p><p class="s">Сайт — шпаргалка для защиты. Каждая лабораторная работа ЛР1–ЛР10 описана на отдельной странице: о чём работа, как устроен код, ключевые понятия, что показать преподавателю, вопросы с ответами и команды запуска. Слева меню, сверху поиск по всему тексту.</p><p class="s">Несмотря на название предмета, вся практика — это JavaScript: Node.js, TypeScript, парсер, Telegram-бот, React и REST API.</p><h3 class="s">Как связаны работы</h3><pre class="diagram s">  ЛР1  Node.js: файлы, ввод, циклы, массивы, регулярки (6 задач)
    |
   ЛР2  Объекты и классы: ES5 (конструкторы) и ES6 (классы), книги и библиотека
    |
@@ -188,7 +203,11 @@ pre.code{margin:0;background:#12182b;color:#e8ecf8;border-radius:10px;padding:12
    |
   ЛР7  React: шапка по макету Figma, слайдер
    |
-  ЛР8  REST API ломбарда: Express, MongoDB, JWT</pre></div></section>
+  ЛР8  REST API ломбарда: Express, MongoDB, JWT
+   |
+  ЛР9  React + Redux: сайт ломбарда на API из ЛР8
+   |
+  ЛР10 Next.js: сайт ломбарда (шаблон, SSR, метатеги, картинки)</pre></div></section>
 <section class="page" id="p-open" data-page="open" hidden><h1 class="s">Як відкрити термінал і запустити</h1><div class="panel active" data-tab="main"><h3 class="s">Открыть терминал</h3><p class="s">Нажмите Cmd+Пробел, введите «Терминал» и откройте. Все команды этого сайта копируются кнопкой «Копировать» и вставляются в терминал.</p><h3 class="s">Папка с работами</h3><p class="s">Команды начинаются с перехода в папку Labs предмета. Если папка лежит в другом месте, поправьте путь после «cd».</p><h3 class="s">Нужные программы</h3><p class="s">Node.js и npm (проверка: «node -v» и «npm -v»). Для ЛР8 ещё нужна MongoDB (команда «mongod»). Для ЛР5 нужен файл .env с токеном бота.</p></div></section>
 <section class="page" id="p-lr1" data-page="lr1" hidden><div class="eyebrow">ЛР1</div><h1 class="s">JavaScript: розгалуження, цикли, масиви</h1><p class="muted s">Node.js, файли, readline, регулярні вирази</p><div class="tabs" role="tablist">
 <button class="tab active" type="button" data-tab="about" role="tab">Про що</button>
@@ -394,6 +413,699 @@ pre.code{margin:0;background:#12182b;color:#e8ecf8;border-radius:10px;padding:12
 <div class="cmd"><div class="cmd-head"><h4 class="s">Запустить MongoDB</h4></div><p class="cmd-desc s">Локальная база на порту 27018. Папка данных — любая своя, например db.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>mkdir -p ~/lombard-db &amp;&amp; mongod --port 27018 --dbpath ~/lombard-db</code></pre></div></div>
 <div class="cmd"><div class="cmd-head"><h4 class="s">Запустить сервер</h4></div><p class="cmd-desc s">Нужен файл .env с PORT, MONGO_URI и JWT_SECRET. Для автоматического перезапуска — npm run dev.</p><p class="cmd-desc s">Без cd (если терминал уже в этой папке)</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>npm start</code></pre></div><p class="cmd-desc s">С cd (из любого места)</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR08/lombard-api &amp;&amp; npm start</code></pre></div></div>
 <div class="cmd"><div class="cmd-head"><h4 class="s">Запрос без токена</h4></div><p class="cmd-desc s">Должен вернуться ответ 401.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>curl -i http://localhost:5001/api/clients</code></pre></div></div></div>
+</section>
+<section class="page" id="p-lr9" data-page="lr9" hidden><div class="eyebrow">ЛР9</div><h1 class="s">React + Redux: сайт ломбарду</h1><p class="muted s">redux, react-redux, redux-thunk, React Router, Material UI</p><div class="tabs" role="tablist">
+<button class="tab active" type="button" data-tab="about" role="tab">Про що</button>
+<button class="tab" type="button" data-tab="learn" role="tab">Розбір коду</button>
+<button class="tab" type="button" data-tab="how" role="tab">Як влаштовано</button>
+<button class="tab" type="button" data-tab="terms" role="tab">Ключові поняття</button>
+<button class="tab" type="button" data-tab="show" role="tab">Що показати</button>
+<button class="tab" type="button" data-tab="ask" role="tab">Питання</button>
+<button class="tab" type="button" data-tab="cmd" role="tab">Команди</button>
+</div>
+<div class="panel active" data-tab="about" role="tabpanel"><div class="note meta"><p class="s">Отчёт: Labs/ЛМВ_LR09/ЛМВ_Bahnii_LR09_Report. Код: Labs/ЛМВ_LR09/lombard-redux/src (store, reducers, actions, constants, ui). Работает с API ломбарда из ЛР8.</p></div><p class="s">Задание: сделать React-проект с Redux (или с хуками useContext и useReducer), который работает с вашим собственным API. Наш API — ломбард из ЛР8, поэтому получился сайт для работника ломбарда.</p><p class="s">На сайте есть вход, сводка (сколько договоров и денег выдано), клиенты, вещи в залоге и договоры. Можно добавлять и удалять клиентов и вещи, оформлять договор и отмечать, что вещь вернули.</p><p class="s">Главная идея работы: все данные приложения лежат в одном месте — хранилище Redux (store). Страницы не хранят списки у себя, а берут их из хранилища. Поэтому если добавить клиента на одной странице, он сразу виден и в форме договора, и на сводке.</p></div>
+<div class="panel" data-tab="learn" role="tabpanel"><h3 class="s">1. Что вообще происходит: путь одного нажатия</h3>
+<p class="s">Прежде чем смотреть код, поймите путь данных. В Redux он всегда в одну сторону: компонент просит «сделай действие» (dispatch), действие идёт в редьюсер, редьюсер возвращает новое состояние, хранилище обновляется, и React перерисовывает те компоненты, которым эти данные нужны.</p>
+<pre class="diagram s">  Кнопка «Додати» в ClientsPage
+        |
+        |  addClient(form)                 actions/index.js
+        v
+  thunk: запит POST /api/clients  ----&gt;  API з ЛР8 (Express + MongoDB)
+        |                                         |
+        |  dispatch({ type: CLIENT_ADDED,  &lt;------+  відповідь: новий клієнт
+        |             payload: клієнт })
+        v
+  reducer clients: [...state, payload]     reducers/index.js
+        |
+        v
+  store оновився  --&gt;  connect бачить зміну  --&gt;  таблиця перемальовується</pre>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">У Redux дані йдуть в один бік: компонент викликає dispatch з дією, редюсер повертає новий стан, store оновлюється, і React перемальовує компоненти, які підписані через connect.</p></div>
+<h3 class="s">2. Классовый и функциональный компонент</h3>
+<p class="s">В React компонент можно написать двумя способами. Методичка показывает <b>классовый</b> (PersonageComponent extends React.Component), а в моём проекте все компоненты <b>функциональные</b> с хуками. Это одно и то же по смыслу, ниже один и тот же список клиентов двумя способами.</p>
+<div class="lc"><div class="lc-head s">Классовый компонент</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">import</span> React <span class="hk">from</span> <span class="hs">&#x27;react&#x27;</span>;
+<span class="hk">import</span> api <span class="hk">from</span> <span class="hs">&#x27;../api&#x27;</span>;
+
+<span class="hk">class</span> ClientsList <span class="hk">extends</span> React.Component {
+  constructor(props) {
+    <span class="hk">super</span>(props);
+    <span class="hk">this</span>.state = { clients: [], loading: <span class="hk">false</span> };
+  }
+
+  componentDidMount() {
+    <span class="hk">this</span>.setState({ loading: <span class="hk">true</span> });
+    api.get(<span class="hs">&#x27;/clients&#x27;</span>).then((res) =&gt; {
+      <span class="hk">this</span>.setState({ clients: res.data, loading: <span class="hk">false</span> });
+    });
+  }
+
+  render() {
+    <span class="hk">const</span> { clients, loading } = <span class="hk">this</span>.state;
+    <span class="hk">if</span> (loading) <span class="hk">return</span> <span class="ht">&lt;p</span>&gt;Завантаження...<span class="ht">&lt;/p</span>&gt;;
+    <span class="hk">return</span> (
+      <span class="ht">&lt;ul</span>&gt;
+        {clients.map((c) =&gt; (
+          <span class="ht">&lt;li</span> key={c._id}&gt;{c.lastName} {c.firstName}<span class="ht">&lt;/li</span>&gt;
+        ))}
+      <span class="ht">&lt;/ul</span>&gt;
+    );
+  }
+}
+
+<span class="hk">export</span> <span class="hk">default</span> ClientsList;</code></pre></div></div>
+<p class="s">Что здесь важно: класс наследуется от <code class="ic">React.Component</code>. В <code class="ic">constructor</code> обязательно вызываем <code class="ic">super(props)</code> и задаём начальный <code class="ic">this.state</code>. Данные загружаем в <code class="ic">componentDidMount</code> — этот метод React вызывает один раз, когда компонент появился на странице. Менять state можно только через <code class="ic">this.setState(...)</code>. Что рисовать, возвращает метод <code class="ic">render()</code>.</p>
+<div class="lc"><div class="lc-head s">Тот же компонент, функциональный (как у меня в проекте)</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">import</span> React, { useState, useEffect } <span class="hk">from</span> <span class="hs">&#x27;react&#x27;</span>;
+<span class="hk">import</span> api <span class="hk">from</span> <span class="hs">&#x27;../api&#x27;</span>;
+
+<span class="hk">function</span> ClientsList() {
+  <span class="hk">const</span> [clients, setClients] = useState([]);
+  <span class="hk">const</span> [loading, setLoading] = useState(<span class="hk">false</span>);
+
+  useEffect(() =&gt; {
+    setLoading(<span class="hk">true</span>);
+    api.get(<span class="hs">&#x27;/clients&#x27;</span>).then((res) =&gt; {
+      setClients(res.data);
+      setLoading(<span class="hk">false</span>);
+    });
+  }, []);
+
+  <span class="hk">if</span> (loading) <span class="hk">return</span> <span class="ht">&lt;p</span>&gt;Завантаження...<span class="ht">&lt;/p</span>&gt;;
+  <span class="hk">return</span> (
+    <span class="ht">&lt;ul</span>&gt;
+      {clients.map((c) =&gt; (
+        <span class="ht">&lt;li</span> key={c._id}&gt;{c.lastName} {c.firstName}<span class="ht">&lt;/li</span>&gt;
+      ))}
+    <span class="ht">&lt;/ul</span>&gt;
+  );
+}
+
+<span class="hk">export</span> <span class="hk">default</span> ClientsList;</code></pre></div></div>
+<p class="s">Здесь вместо класса обычная функция, которая сразу возвращает разметку. Вместо <code class="ic">this.state</code> — хук <code class="ic">useState</code>: он возвращает пару [значение, функция для изменения]. Вместо <code class="ic">componentDidMount</code> — <code class="ic">useEffect(..., [])</code>: пустой массив в конце значит «выполнить один раз после первого показа».</p>
+<ul class="steps"><li class="s"><b>state в классе:</b> <code class="ic">this.state = {...}</code> и <code class="ic">this.setState({...})</code> → <b>в функции:</b> <code class="ic">const [x, setX] = useState(...)</code></li><li class="s"><b>componentDidMount</b> → <code class="ic">useEffect(() =&gt; {...}, [])</code></li><li class="s"><b>componentDidUpdate</b> (при изменении данных) → <code class="ic">useEffect(() =&gt; {...}, [зависимость])</code></li><li class="s"><b>componentWillUnmount</b> → функция, которую возвращает useEffect</li><li class="s"><b>render()</b> → то, что функция возвращает через return</li><li class="s"><b>this.props.x</b> → параметр функции: <code class="ic">function C({ x })</code></li></ul>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">Класовий компонент — це клас, який наслідує React.Component, має constructor зі state, методи життєвого циклу і render. Функціональний — це звичайна функція, а state і життєвий цикл дають хуки useState і useEffect. У проєкті я писав функціональні, бо так коротше і зараз так прийнято.</p></div>
+<h3 class="s">3. state и props</h3>
+<p class="s"><b>state</b> — данные, которые компонент хранит сам и может менять (например, что сейчас введено в форму). <b>props</b> — данные, которые компонент получил от родителя, менять их нельзя. Props передаются как атрибуты в JSX.</p>
+<div class="lc"><div class="lc-head s">Компонент получает props client и onDelete</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">function</span> ClientRow({ client, onDelete }) {
+  <span class="hk">return</span> (
+    <span class="ht">&lt;tr</span>&gt;
+      <span class="ht">&lt;td</span>&gt;{client.lastName} {client.firstName}<span class="ht">&lt;/td</span>&gt;
+      <span class="ht">&lt;td</span>&gt;{client.passport}<span class="ht">&lt;/td</span>&gt;
+      <span class="ht">&lt;td</span>&gt;<span class="ht">&lt;button</span> onClick={() =&gt; onDelete(client._id)}&gt;Видалити<span class="ht">&lt;/button</span>&gt;<span class="ht">&lt;/td</span>&gt;
+    <span class="ht">&lt;/tr</span>&gt;
+  );
+}
+
+<span class="ht">&lt;ClientRow</span> client={c} onDelete={deleteClient} /&gt;</code></pre></div></div>
+<p class="s">Пример state из моей формы клиента. Одна функция <code class="ic">change</code> обслуживает все поля: имя поля берётся из атрибута <code class="ic">name</code>, а запись <code class="ic">[e.target.name]</code> подставляет его как ключ. Запись <code class="ic">...form</code> копирует старые значения, чтобы не потерять остальные поля.</p>
+<div class="lc"><div class="lc-head s">ui/ClientsPage.js — состояние формы</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">const</span> EMPTY = { lastName: <span class="hs">&#x27;&#x27;</span>, firstName: <span class="hs">&#x27;&#x27;</span>, middleName: <span class="hs">&#x27;&#x27;</span>, passport: <span class="hs">&#x27;&#x27;</span> };
+<span class="hk">const</span> [form, setForm] = useState(EMPTY);
+
+<span class="hk">function</span> change(e) {
+  setForm({ ...form, [e.target.name]: e.target.value });
+}
+
+<span class="ht">&lt;TextField</span> name=<span class="hs">&quot;lastName&quot;</span> label=<span class="hs">&quot;Прізвище&quot;</span> value={form.lastName} onChange={change} /&gt;</code></pre></div></div>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">State — це внутрішні дані компонента, які він сам змінює через setState або useState. Props — це дані, які компонент отримує від батьківського компонента, і змінювати їх не можна.</p></div>
+<h3 class="s">4. Redux: действие (action) и типы действий</h3>
+<p class="s"><b>Action</b> — это обычный объект с полем <code class="ic">type</code> (что случилось) и, обычно, <code class="ic">payload</code> (данные). Типы вынесены в константы, чтобы не ошибиться в строке: если опечататься в имени константы, ошибка будет сразу видна.</p>
+<div class="lc"><div class="lc-head s">constants/action-types.js</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">export</span> <span class="hk">const</span> CLIENTS_LOADED = <span class="hs">&#x27;CLIENTS_LOADED&#x27;</span>;
+<span class="hk">export</span> <span class="hk">const</span> CLIENT_ADDED = <span class="hs">&#x27;CLIENT_ADDED&#x27;</span>;
+<span class="hk">export</span> <span class="hk">const</span> CLIENT_DELETED = <span class="hs">&#x27;CLIENT_DELETED&#x27;</span>;</code></pre></div></div>
+<div class="lc"><div class="lc-head s">Сам action и функция, которая его создаёт (action creator)</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>{ type: <span class="hs">&#x27;CLIENT_ADDED&#x27;</span>, payload: { lastName: <span class="hs">&#x27;Шевченко&#x27;</span>, firstName: <span class="hs">&#x27;Олена&#x27;</span> } }
+
+<span class="hk">export</span> <span class="hk">const</span> clientAdded = (client) =&gt; ({ type: CLIENT_ADDED, payload: client });</code></pre></div></div>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">Action — це звичайний об’єкт з полем type, яке каже, що сталося, і payload з даними. Типи дій я виніс у константи в action-types.js, як у методичці.</p></div>
+<h3 class="s">5. Редьюсер (reducer)</h3>
+<p class="s"><b>Редьюсер</b> — функция, которая получает текущее состояние и действие и возвращает <b>новое</b> состояние. Внутри обычно <code class="ic">switch</code> по <code class="ic">action.type</code>. Если действие не про этот кусок состояния — возвращаем state без изменений (<code class="ic">default</code>). Значение <code class="ic">state = []</code> — это начальное состояние.</p>
+<div class="lc"><div class="lc-head s">reducers/index.js — редьюсер клиентов</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">function</span> clients(state = [], action) {
+  <span class="hk">switch</span> (action.type) {
+    <span class="hk">case</span> types.CLIENTS_LOADED:
+      <span class="hk">return</span> action.payload;
+    <span class="hk">case</span> types.CLIENT_ADDED:
+      <span class="hk">return</span> [...state, action.payload];
+    <span class="hk">case</span> types.CLIENT_DELETED:
+      <span class="hk">return</span> state.filter((c) =&gt; c._id !== action.payload);
+    <span class="hk">default</span>:
+      <span class="hk">return</span> state;
+  }
+}</code></pre></div></div>
+<p class="s">Главное правило: <b>старый state менять нельзя</b>, нужно вернуть новый объект или массив. Иначе Redux не заметит изменения, потому что сравнивает ссылки, и страница не перерисуется.</p>
+<div class="lc"><div class="lc-head s">Так нельзя: меняем старый массив</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">case</span> types.CLIENT_ADDED:
+  state.push(action.payload);
+  <span class="hk">return</span> state;</code></pre></div></div>
+<div class="lc"><div class="lc-head s">Так правильно: возвращаем новый массив</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">case</span> types.CLIENT_ADDED:
+  <span class="hk">return</span> [...state, action.payload];
+
+<span class="hk">case</span> types.CONTRACT_UPDATED:
+  <span class="hk">return</span> state.map((c) =&gt; (c._id === action.payload._id ? action.payload : c));</code></pre></div></div>
+<p class="s"><code class="ic">[...state, x]</code> — новый массив со старыми элементами и новым в конце. <code class="ic">filter</code> и <code class="ic">map</code> тоже всегда возвращают новый массив, поэтому ими удобно удалять и заменять.</p>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">Редюсер — це чиста функція: отримує старий стан і дію та повертає новий стан. Старий стан змінювати не можна, тому я повертаю новий масив через spread, filter або map.</p></div>
+<h3 class="s">6. Хранилище (store) и combineReducers</h3>
+<p class="s">Редьюсеров несколько (вход, клиенты, вещи, договоры, отчёт, загрузка, ошибка). <code class="ic">combineReducers</code> собирает их в один, и каждый отвечает за свою часть состояния. <code class="ic">createStore</code> создаёт хранилище, а <code class="ic">applyMiddleware(thunk)</code> подключает redux-thunk для запросов к серверу.</p>
+<div class="lc"><div class="lc-head s">store/index.js</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">import</span> { createStore, applyMiddleware } <span class="hk">from</span> <span class="hs">&#x27;redux&#x27;</span>;
+<span class="hk">import</span> { thunk } <span class="hk">from</span> <span class="hs">&#x27;redux-thunk&#x27;</span>;
+<span class="hk">import</span> rootReducer <span class="hk">from</span> <span class="hs">&#x27;../reducers/index&#x27;</span>;
+
+<span class="hk">const</span> store = createStore(rootReducer, applyMiddleware(thunk));
+
+<span class="hk">export</span> <span class="hk">default</span> store;</code></pre></div></div>
+<div class="lc"><div class="lc-head s">reducers/index.js — в конце файла</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">export</span> <span class="hk">default</span> combineReducers({
+  auth, clients, items, contracts, report, loading, error,
+});
+
+store.getState();</code></pre></div></div>
+<p class="s">Вот так выглядит всё состояние приложения целиком. В index.js есть строка <code class="ic">window.store = store</code>, поэтому на защите можно открыть консоль браузера (Cmd+Option+J), ввести <code class="ic">store.getState()</code> и показать это вживую.</p>
+<div class="lc"><div class="lc-head s">Что вернёт store.getState()</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>{
+  auth:      { token: <span class="hs">&#x27;eyJhbGci...&#x27;</span>, username: <span class="hs">&#x27;bahnii&#x27;</span> },
+  clients:   [ { _id: <span class="hs">&#x27;...&#x27;</span>, lastName: <span class="hs">&#x27;Шевченко&#x27;</span>, ... }, ... ],
+  items:     [ ... ],
+  contracts: [ ... ],
+  report:    { count: <span class="hn">3</span>, totalLoan: <span class="hn">31000</span>, contracts: [ ... ] },
+  loading:   <span class="hk">false</span>,
+  error:     <span class="hk">null</span>
+}</code></pre></div></div>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">Store — це одне сховище для всього стану. Я створюю його через createStore, а combineReducers збирає кілька редюсерів, кожен відповідає за свою частину стану: auth, clients, items, contracts.</p></div>
+<h3 class="s">7. redux-thunk: запросы к серверу</h3>
+<p class="s">Обычный редьюсер должен работать мгновенно и не может ждать сервер. Поэтому запросы делаются в <b>thunk</b>: это action creator, который возвращает не объект, а функцию. Redux-thunk видит функцию, вызывает её и передаёт ей <code class="ic">dispatch</code>. Внутри мы спокойно ждём ответ API (<code class="ic">await</code>), а потом отправляем обычный action с данными.</p>
+<div class="lc"><div class="lc-head s">Упрощённый fetchClients (в проекте он завёрнут в общую функцию request)</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">export</span> <span class="hk">const</span> fetchClients = () =&gt; <span class="hk">async</span> (dispatch) =&gt; {
+  dispatch({ type: types.SET_LOADING, payload: <span class="hk">true</span> });
+  <span class="hk">try</span> {
+    <span class="hk">const</span> res = <span class="hk">await</span> api.get(<span class="hs">&#x27;/clients&#x27;</span>);
+    dispatch({ type: types.CLIENTS_LOADED, payload: res.data });
+  } <span class="hk">catch</span> (e) {
+    dispatch({ type: types.SET_ERROR, payload: <span class="hs">&#x27;Сервер не відповідає&#x27;</span> });
+  }
+  dispatch({ type: types.SET_LOADING, payload: <span class="hk">false</span> });
+};</code></pre></div></div>
+<p class="s">Здесь три dispatch: включить индикатор загрузки, положить данные (или текст ошибки), выключить индикатор. В проекте этот повторяющийся код вынесен в функцию <code class="ic">request</code>, а при ответе 401 (токен устарел) она ещё и выходит из аккаунта.</p>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">Запити до API асинхронні, а редюсер має бути синхронним. Тому я підключив redux-thunk: дія повертає функцію, вона робить запит через axios, а після відповіді викликає dispatch зі звичайною дією.</p></div>
+<h3 class="s">8. Как компонент получает данные: Provider и connect</h3>
+<p class="s"><b>Provider</b> оборачивает всё приложение и «раздаёт» хранилище всем компонентам внутри. Это делается один раз в index.js.</p>
+<div class="lc"><div class="lc-head s">src/index.js</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">import</span> { Provider } <span class="hk">from</span> <span class="hs">&#x27;react-redux&#x27;</span>;
+<span class="hk">import</span> { BrowserRouter } <span class="hk">from</span> <span class="hs">&#x27;react-router-dom&#x27;</span>;
+<span class="hk">import</span> store <span class="hk">from</span> <span class="hs">&#x27;./store/index&#x27;</span>;
+
+root.render(
+  <span class="ht">&lt;Provider</span> store={store}&gt;
+    <span class="ht">&lt;BrowserRouter</span>&gt;
+      <span class="ht">&lt;App</span> /&gt;
+    <span class="ht">&lt;/BrowserRouter</span>&gt;
+  <span class="ht">&lt;/Provider</span>&gt;
+);</code></pre></div></div>
+<p class="s"><b>connect</b> подключает конкретный компонент. Первый аргумент — <code class="ic">mapStateToProps</code>: какую часть состояния отдать в props. Второй — какие действия отдать в props. После этого в компоненте просто есть <code class="ic">props.clients</code> и <code class="ic">props.addClient</code>, как будто их передал родитель.</p>
+<div class="lc"><div class="lc-head s">ui/ClientsPage.js</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">import</span> { connect } <span class="hk">from</span> <span class="hs">&#x27;react-redux&#x27;</span>;
+<span class="hk">import</span> { fetchClients, addClient, deleteClient } <span class="hk">from</span> <span class="hs">&#x27;../actions/index&#x27;</span>;
+
+<span class="hk">function</span> ClientsPage({ clients, fetchClients, addClient, deleteClient }) {
+  useEffect(() =&gt; {
+    fetchClients();
+  }, [fetchClients]);
+  ...
+}
+
+<span class="hk">const</span> mapStateToProps = (state) =&gt; ({ clients: state.clients });
+
+<span class="hk">export</span> <span class="hk">default</span> connect(mapStateToProps, { fetchClients, addClient, deleteClient })(ClientsPage);</code></pre></div></div>
+<p class="s">В новых проектах вместо connect часто пишут хуки. Это тот же Redux, просто короче. Полезно знать, если спросят.</p>
+<div class="lc"><div class="lc-head s">То же самое через хуки useSelector и useDispatch</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">import</span> { useSelector, useDispatch } <span class="hk">from</span> <span class="hs">&#x27;react-redux&#x27;</span>;
+
+<span class="hk">function</span> ClientsPage() {
+  <span class="hk">const</span> clients = useSelector((state) =&gt; state.clients);
+  <span class="hk">const</span> dispatch = useDispatch();
+
+  useEffect(() =&gt; {
+    dispatch(fetchClients());
+  }, [dispatch]);
+  ...
+}</code></pre></div></div>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">Provider передає store всім компонентам. Компонент підключається через connect: mapStateToProps бере потрібну частину стану, а другим параметром передаються дії. Можна також через хуки useSelector і useDispatch.</p></div>
+<h3 class="s">9. Вариант без Redux: useReducer + useContext</h3>
+<p class="s">Задание разрешает вместо Redux взять хуки <code class="ic">useReducer</code> и <code class="ic">useContext</code>. Я сделал на Redux, но преподаватель может спросить разницу. Идея та же: <code class="ic">useReducer</code> принимает тот же редьюсер и даёт state и dispatch, а <code class="ic">useContext</code> позволяет любому компоненту их получить без передачи через props.</p>
+<div class="lc"><div class="lc-head s">Как это выглядело бы на хуках</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">import</span> { createContext, useContext, useReducer } <span class="hk">from</span> <span class="hs">&#x27;react&#x27;</span>;
+
+<span class="hk">const</span> StoreContext = createContext(<span class="hk">null</span>);
+
+<span class="hk">export</span> <span class="hk">function</span> StoreProvider({ children }) {
+  <span class="hk">const</span> [state, dispatch] = useReducer(clients, []);
+  <span class="hk">return</span> (
+    <span class="ht">&lt;StoreContext.Provider</span> value={{ state, dispatch }}&gt;
+      {children}
+    <span class="ht">&lt;/StoreContext.Provider</span>&gt;
+  );
+}
+
+<span class="hk">function</span> ClientsPage() {
+  <span class="hk">const</span> { state, dispatch } = useContext(StoreContext);
+  ...
+  dispatch({ type: <span class="hs">&#x27;CLIENT_ADDED&#x27;</span>, payload: newClient });
+}</code></pre></div></div>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">Без Redux те саме можна зробити хуками: useReducer дає state і dispatch за тим самим редюсером, а через createContext і useContext їх отримують усі компоненти. Redux зручніший, коли стану багато і потрібні thunk та DevTools.</p></div>
+<h3 class="s">10. Страницы: React Router</h3>
+<p class="s">Сайт одностраничный (SPA): браузер не перезагружает страницу, а React сам подменяет содержимое по адресу. <code class="ic">Routes</code> и <code class="ic">Route</code> говорят, какой компонент показать по какому адресу. <code class="ic">NavLink</code> — ссылка, которая сама получает класс active, когда страница открыта (так подсвечивается пункт меню). <code class="ic">Navigate</code> перенаправляет на главную при неизвестном адресе.</p>
+<div class="lc"><div class="lc-head s">App.js и Menu.js</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="ht">&lt;Routes</span>&gt;
+  <span class="ht">&lt;Route</span> path=<span class="hs">&quot;/&quot;</span> element={<span class="ht">&lt;HomePage</span> /&gt;} /&gt;
+  <span class="ht">&lt;Route</span> path=<span class="hs">&quot;/clients&quot;</span> element={<span class="ht">&lt;ClientsPage</span> /&gt;} /&gt;
+  <span class="ht">&lt;Route</span> path=<span class="hs">&quot;/items&quot;</span> element={<span class="ht">&lt;ItemsPage</span> /&gt;} /&gt;
+  <span class="ht">&lt;Route</span> path=<span class="hs">&quot;/contracts&quot;</span> element={<span class="ht">&lt;ContractsPage</span> /&gt;} /&gt;
+  <span class="ht">&lt;Route</span> path=<span class="hs">&quot;*&quot;</span> element={<span class="ht">&lt;Navigate</span> to=<span class="hs">&quot;/&quot;</span> /&gt;} /&gt;
+<span class="ht">&lt;/Routes</span>&gt;
+
+<span class="ht">&lt;Button</span> component={NavLink} to=<span class="hs">&quot;/clients&quot;</span> color=<span class="hs">&quot;inherit&quot;</span>&gt;Клієнти<span class="ht">&lt;/Button</span>&gt;</code></pre></div></div>
+<p class="s">Защита от входа без пароля сделана очень просто: если в state нет токена, App вообще не показывает меню и страницы, а только форму входа.</p>
+<div class="lc"><div class="lc-head s">App.js</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">function</span> App({ token, loading, error }) {
+  <span class="hk">if</span> (!token) {
+    <span class="hk">return</span> (
+      <span class="ht">&lt;Routes</span>&gt;
+        <span class="ht">&lt;Route</span> path=<span class="hs">&quot;*&quot;</span> element={<span class="ht">&lt;LoginPage</span> /&gt;} /&gt;
+      <span class="ht">&lt;/Routes</span>&gt;
+    );
+  }
+  <span class="hk">return</span> ( ...меню і сторінки... );
+}
+
+<span class="hk">const</span> mapStateToProps = (state) =&gt; ({ token: state.auth.token, loading: state.loading, error: state.error });</code></pre></div></div>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">Для сторінок я використав react-router-dom: Routes і Route задають, який компонент показувати за адресою, а NavLink у меню підсвічує активну сторінку. Якщо в стані немає токена, показується тільки сторінка входу.</p></div>
+<h3 class="s">11. axios и токен</h3>
+<p class="s">API из ЛР8 закрыт токеном JWT. Чтобы не писать заголовок в каждом запросе, создан один экземпляр axios с адресом API и <b>перехватчиком</b> (interceptor): перед каждым запросом он берёт токен из localStorage и добавляет заголовок Authorization.</p>
+<div class="lc"><div class="lc-head s">src/api.js</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">import</span> axios <span class="hk">from</span> <span class="hs">&#x27;axios&#x27;</span>;
+
+<span class="hk">const</span> api = axios.create({ baseURL: <span class="hs">&#x27;http://localhost:5001/api&#x27;</span> });
+
+api.interceptors.request.use((config) =&gt; {
+  <span class="hk">const</span> token = localStorage.getItem(<span class="hs">&#x27;token&#x27;</span>);
+  <span class="hk">if</span> (token) config.headers.Authorization = <span class="hs">&#x27;Bearer &#x27;</span> + token;
+  <span class="hk">return</span> config;
+});
+
+<span class="hk">export</span> <span class="hk">default</span> api;</code></pre></div></div>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">Усі запити йдуть через один екземпляр axios. Interceptor перед кожним запитом додає заголовок Authorization з токеном, який зберігається в localStorage після входу.</p></div>
+<h3 class="s">12. Material UI</h3>
+<p class="s">Методичка ставит <code class="ic">@material-ui/core</code>, но эта библиотека устарела и не работает с React 19. Я поставил её продолжение <code class="ic">@mui/material</code> — компоненты называются так же. Каждый компонент импортируется отдельно, а стили можно задать прямо свойством <code class="ic">sx</code>.</p>
+<div class="lc"><div class="lc-head s">Пример формы из MUI</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">import</span> TextField <span class="hk">from</span> <span class="hs">&#x27;@mui/material/TextField&#x27;</span>;
+<span class="hk">import</span> Button <span class="hk">from</span> <span class="hs">&#x27;@mui/material/Button&#x27;</span>;
+<span class="hk">import</span> Paper <span class="hk">from</span> <span class="hs">&#x27;@mui/material/Paper&#x27;</span>;
+
+<span class="ht">&lt;Paper</span> component=<span class="hs">&quot;form&quot;</span> onSubmit={submit} sx={{ p: <span class="hn">2</span>, mb: <span class="hn">3</span> }}&gt;
+  <span class="ht">&lt;TextField</span> name=<span class="hs">&quot;passport&quot;</span> label=<span class="hs">&quot;Паспорт&quot;</span> size=<span class="hs">&quot;small&quot;</span> required value={form.passport} onChange={change} /&gt;
+  <span class="ht">&lt;Button</span> type=<span class="hs">&quot;submit&quot;</span> variant=<span class="hs">&quot;contained&quot;</span>&gt;Додати<span class="ht">&lt;/Button</span>&gt;
+<span class="ht">&lt;/Paper</span>&gt;</code></pre></div></div>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">Для інтерфейсу я взяв Material UI. Пакет з методички @material-ui/core застарів, тому я поставив його новішу версію @mui/material, компоненти там ті самі: TextField, Button, Table.</p></div></div>
+<div class="panel" data-tab="how" role="tabpanel"><ul><li class="s"><b>constants/action-types.js</b> — имена всех действий: вход и выход, загрузка и ошибка, загрузка, добавление и удаление клиентов и вещей, договоры, отчёт.</li><li class="s"><b>actions/index.js</b> — действия (thunk): login, logout, fetchClients, addClient, deleteClient, fetchItems, addItem, deleteItem, fetchContracts, addContract, returnContract, fetchReport. Все запросы обёрнуты в функцию request (индикатор загрузки и обработка ошибок).</li><li class="s"><b>reducers/index.js</b> — семь редьюсеров (auth, clients, items, contracts, report, loading, error), объединённых через combineReducers.</li><li class="s"><b>store/index.js</b> — createStore с applyMiddleware(thunk).</li><li class="s"><b>api.js</b> — axios с адресом http://localhost:5001/api и перехватчиком, который добавляет токен.</li><li class="s"><b>index.js</b> — Provider со store, BrowserRouter, CssBaseline от MUI; window.store для отладки.</li><li class="s"><b>App.js</b> — без токена показывает LoginPage, с токеном — меню, полосу загрузки, ошибку и маршруты.</li><li class="s"><b>ui/</b> — Menu, LoginPage, HomePage (сводка), ClientsPage, ItemsPage, ContractsPage. Все подключены через connect.</li></ul></div>
+<div class="panel" data-tab="terms" role="tabpanel"><ul><li class="s"><b>Redux</b> — библиотека для хранения состояния всего приложения в одном месте.</li><li class="s"><b>store</b> — хранилище: объект со всем состоянием, методы getState, dispatch, subscribe.</li><li class="s"><b>action</b> — объект { type, payload }, описывающий, что произошло.</li><li class="s"><b>reducer</b> — чистая функция (state, action) → новый state.</li><li class="s"><b>dispatch</b> — отправить действие в хранилище.</li><li class="s"><b>middleware / redux-thunk</b> — прослойка, которая разрешает асинхронные действия-функции.</li><li class="s"><b>Provider</b> — компонент, который передаёт store всем компонентам внутри.</li><li class="s"><b>connect, mapStateToProps</b> — подключение компонента к хранилищу.</li><li class="s"><b>Неизменяемость (immutability)</b> — не менять старый state, а возвращать новый.</li><li class="s"><b>SPA</b> — одностраничное приложение, страницы меняются без перезагрузки.</li><li class="s"><b>Классовый и функциональный компонент</b> — два способа написать компонент; хуки useState и useEffect заменяют state и методы жизненного цикла класса.</li></ul></div>
+<div class="panel" data-tab="show" role="tabpanel"><ol><li class="s">Запустите базу, API из ЛР8 и сайт (вкладка «Команди»), откройте http://localhost:3000.</li><li class="s">Введите неправильный пароль — красная ошибка; потом правильный — откроется сводка.</li><li class="s">Добавьте клиента и вещь, потом на странице «Договори» выберите их в списках и оформите договор.</li><li class="s">Нажмите «Повернути річ» — вместо кнопки появится дата возврата; на сводке уменьшится число договоров.</li><li class="s">Откройте консоль браузера (Cmd+Option+J) и введите store.getState() — покажите всё состояние.</li><li class="s">Откройте в редакторе reducers/index.js и actions/index.js и объясните путь данных.</li></ol></div>
+<div class="panel" data-tab="ask" role="tabpanel"><div class="qa-bar"><span class="muted">Вопросов: 16. Нажмите на вопрос, чтобы увидеть ответ.</span><button class="btn all-answers" type="button" data-state="hidden">Показать все ответы</button></div><div class="qa-list">
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке Redux і навіщо він потрібен?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Библиотека, которая хранит состояние всего приложения в одном store. Нужна, когда одни и те же данные нужны многим компонентам: не надо передавать их через props по цепочке.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Які три основні частини Redux?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Store (хранилище), action (объект с type и payload) и reducer (функция, которая из старого состояния и действия делает новое).</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке редюсер і які до нього вимоги?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Чистая функция (state, action) → новый state. Не меняет старый state, не делает запросов, для одинаковых входных данных даёт одинаковый результат.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чому не можна робити state.push у редюсері?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Это меняет старый массив, ссылка остаётся та же, и Redux думает, что ничего не изменилось. Надо вернуть новый массив: [...state, x].</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що робить combineReducers?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Собирает несколько редьюсеров в один. Каждый отвечает за свой ключ состояния: clients, items, contracts и т.д.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Навіщо redux-thunk?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Чтобы действие могло быть функцией и делать асинхронный запрос. Thunk получает dispatch и вызывает его, когда пришёл ответ сервера.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке Provider і connect?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Provider передаёт store всем компонентам. connect подключает конкретный компонент: mapStateToProps выбирает данные из state, второй аргумент — действия.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чим класовий компонент відрізняється від функціонального?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Классовый — класс от React.Component с constructor, this.state, setState, методами жизненного цикла и render. Функциональный — функция, state через useState, жизненный цикл через useEffect.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що замінює componentDidMount у функціональному компоненті?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">useEffect с пустым массивом зависимостей: useEffect(() =&gt; {...}, []).</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чим state відрізняється від props?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">State — свои данные компонента, их можно менять. Props — данные от родителя, только для чтения.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як працює вхід?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Thunk login отправляет логин и пароль на /api/auth/login, получает JWT, кладёт в localStorage и в state.auth. Пока токена нет, App показывает только страницу входа.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як токен потрапляє в запити?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Через interceptor axios: перед каждым запросом он добавляет заголовок Authorization: Bearer токен.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що буде, якщо токен прострочений?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">API ответит 401, функция request удалит токен и отправит LOGOUT — появится форма входа.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чому не @material-ui/core, як у методичці?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Он устарел и не ставится на React 19. Его продолжение — @mui/material с теми же компонентами.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Можна було без Redux?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Да, задание разрешает useReducer и useContext: тот же редьюсер, а store раздаётся через контекст.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке SPA і React Router?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Одностраничное приложение: страница не перезагружается, React меняет содержимое по адресу. Routes и Route задают соответствие адреса и компонента.</p></div></div></div>
+</div></div>
+<div class="panel" data-tab="cmd" role="tabpanel"><div class="note"><p class="s">Команды копируются кнопкой и вставляются в терминал. Пути с пробелами и кириллицей уже в кавычках, не убирайте их.</p></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">1. Запустить базу MongoDB</h4></div><p class="cmd-desc s">Отдельное окно терминала. Данные ломбарда лежат в ~/lombard-db.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>mongod --port 27018 --dbpath ~/lombard-db</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">2. Запустить API из ЛР8</h4></div><p class="cmd-desc s">Второе окно. Сайт без API работать не будет.</p><p class="cmd-desc s">Без cd (если терминал уже в этой папке)</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>npm start</code></pre></div><p class="cmd-desc s">С cd (из любого места)</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR08/lombard-api &amp;&amp; npm start</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">3. Запустить сайт ЛР9</h4></div><p class="cmd-desc s">Третье окно. Откроется http://localhost:3000. Логин и пароль — в файле «Как_запустить_ЛР9_и_ЛР10.txt» в папке лабы.</p><p class="cmd-desc s">Без cd (если терминал уже в этой папке)</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>npm start</code></pre></div><p class="cmd-desc s">С cd (из любого места)</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR09/lombard-redux &amp;&amp; npm start</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Если нет node_modules</h4></div><p class="cmd-desc s">Поставить пакеты заново.</p><p class="cmd-desc s">Без cd (если терминал уже в этой папке)</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>npm install</code></pre></div><p class="cmd-desc s">С cd (из любого места)</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR09/lombard-redux &amp;&amp; npm install</code></pre></div></div></div>
+</section>
+<section class="page" id="p-lr10" data-page="lr10" hidden><div class="eyebrow">ЛР10</div><h1 class="s">Next.js: сайт ломбарду</h1><p class="muted s">App Router, SSR, metadata, next/image, шаблон Start Bootstrap</p><div class="tabs" role="tablist">
+<button class="tab active" type="button" data-tab="about" role="tab">Про що</button>
+<button class="tab" type="button" data-tab="learn" role="tab">Розбір коду</button>
+<button class="tab" type="button" data-tab="how" role="tab">Як влаштовано</button>
+<button class="tab" type="button" data-tab="terms" role="tab">Ключові поняття</button>
+<button class="tab" type="button" data-tab="show" role="tab">Що показати</button>
+<button class="tab" type="button" data-tab="ask" role="tab">Питання</button>
+<button class="tab" type="button" data-tab="cmd" role="tab">Команди</button>
+</div>
+<div class="panel active" data-tab="about" role="tabpanel"><div class="note meta"><p class="s">Отчёт: Labs/ЛМВ_LR10/ЛМВ_Bahnii_LR10_Report. Код: Labs/ЛМВ_LR10/lombard-next (app, components, lib, public/images). Работает с API ломбарда из ЛР8.</p></div><p class="s">Итоговая работа. Задание: сделать сайт на Next.js для API из ЛР8, вид взять из готового шаблона и сделать все внутренние страницы для работы с API, у каждой страницы задать метатеги и заголовок, использовать оптимизацию изображений.</p><p class="s">Получился сайт ломбарда «Скарбничка». Для посетителей — главная и условия займа. Для работника — кабинет: сводка, клиенты с карточкой клиента, вещи с фото, договоры с карточкой договора и возвратом вещи.</p><p class="s">Шаблон — Modern Business от Start Bootstrap (бесплатный, лицензия MIT). free-css.com из методички не открывался, а в методичке он дан только как пример.</p><p class="s">Чем Next.js отличается от обычного React из ЛР9: страницы можно собирать на сервере (браузер получает готовый HTML с данными), адреса задаются папками, есть встроенные метатеги и оптимизация картинок.</p></div>
+<div class="panel" data-tab="learn" role="tabpanel"><h3 class="s">1. Next.js и обычный React: в чём разница</h3>
+<p class="s">В ЛР9 (create-react-app) браузер получает почти пустой HTML, потом скачивает JavaScript, и уже он запрашивает данные и рисует страницу. В Next.js страница может быть отрисована <b>на сервере</b>: сервер сам сходил в API и отдал браузеру готовый HTML. Это быстрее открывается и лучше для поисковиков (SEO).</p>
+<ul class="steps"><li class="s"><b>SSR</b> (Server-Side Rendering) — страница рендерится на сервере при каждом запросе. У меня так работает весь кабинет: данные всегда свежие.</li><li class="s"><b>SSG</b> (Static Generation) — страница собирается один раз при <code class="ic">npm run build</code> и потом отдаётся готовым файлом. У меня так главная, условия и вход.</li><li class="s"><b>CSR</b> (Client-Side Rendering) — как в ЛР9: всё рисует браузер. В Next.js так работают клиентские компоненты (формы, кнопки).</li></ul>
+<div class="lc"><div class="lc-head s">Результат npm run build: ○ — статичные, ƒ — на сервере</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /clients
+├ ƒ /clients/[id]
+├ ƒ /contracts
+├ ƒ /contracts/[id]
+├ ƒ /dashboard
+├ ƒ /items
+├ ○ /login
+└ ○ /umovy
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand</code></pre></div></div>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">Next.js — це фреймворк на основі React, який додає рендеринг на сервері, статичну генерацію, маршрутизацію через файли, метатеги і оптимізацію зображень. У моєму сайті сторінки для відвідувачів статичні, а кабінет рендериться на сервері при кожному запиті.</p></div>
+<h3 class="s">2. Маршруты = папки</h3>
+<p class="s">В Next.js не надо писать <code class="ic">Routes</code> и <code class="ic">Route</code>, как в ЛР9. Адрес страницы — это путь к папке внутри <code class="ic">app</code>, а сама страница — файл <code class="ic">page.js</code> в этой папке. <code class="ic">layout.js</code> — общая обёртка (меню, подвал) для всех страниц в этой папке и глубже.</p>
+<pre class="diagram s">app/
+├── layout.js              спільний макет: меню + підвал, на всі сторінки
+├── page.js                /            головна (статична)
+├── umovy/page.js          /umovy       умови (статична)
+├── login/page.js          /login       вхід
+├── not-found.js           сторінка 404
+└── (cabinet)/             група: дужки НЕ потрапляють в адресу
+    ├── layout.js          перевіряє токен, малює меню кабінету
+    ├── loading.js         показується, поки сторінка вантажиться
+    ├── error.js           показується, якщо API впав
+    ├── dashboard/page.js  /dashboard
+    ├── clients/page.js    /clients
+    ├── clients/[id]/page.js   /clients/6b24f8...   (динамічний маршрут)
+    ├── items/page.js      /items
+    ├── contracts/page.js  /contracts
+    └── contracts/[id]/page.js /contracts/6b24f8...</pre>
+<div class="lc"><div class="lc-head s">app/umovy/page.js — самая простая страница</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">export</span> <span class="hk">default</span> <span class="hk">function</span> TermsPage() {
+  <span class="hk">return</span> (
+    <span class="ht">&lt;section</span>&gt;
+      <span class="ht">&lt;h1</span>&gt;Умови позики<span class="ht">&lt;/h1</span>&gt;
+    <span class="ht">&lt;/section</span>&gt;
+  );
+}</code></pre></div></div>
+<div class="lc"><div class="lc-head s">app/layout.js — общий макет (упрощённо)</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">export</span> <span class="hk">default</span> <span class="hk">function</span> RootLayout({ children }) {
+  <span class="hk">return</span> (
+    <span class="ht">&lt;html</span> lang=<span class="hs">&quot;uk&quot;</span>&gt;
+      <span class="ht">&lt;body</span>&gt;
+        <span class="ht">&lt;Navbar</span> /&gt;
+        {children}
+        <span class="ht">&lt;footer</span>&gt;© Ломбард «Скарбничка», <span class="hn">2026</span><span class="ht">&lt;/footer</span>&gt;
+      <span class="ht">&lt;/body</span>&gt;
+    <span class="ht">&lt;/html</span>&gt;
+  );
+}</code></pre></div></div>
+<p class="s"><code class="ic">children</code> — это текущая страница. Layout не перерисовывается при переходе между страницами, меняется только содержимое.</p>
+<p class="s"><b>Группа (cabinet)</b>: папка в круглых скобках не попадает в адрес, но может иметь свой layout. Я так сделал общий layout кабинета, который проверяет токен: если его нет, <code class="ic">redirect</code> отправляет на вход.</p>
+<div class="lc"><div class="lc-head s">app/(cabinet)/layout.js</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">import</span> { redirect } <span class="hk">from</span> <span class="hs">&#x27;next/navigation&#x27;</span>;
+<span class="hk">import</span> { getToken } <span class="hk">from</span> <span class="hs">&#x27;@/lib/api&#x27;</span>;
+<span class="hk">import</span> CabinetNav <span class="hk">from</span> <span class="hs">&#x27;@/components/CabinetNav&#x27;</span>;
+
+<span class="hk">export</span> <span class="hk">default</span> <span class="hk">async</span> <span class="hk">function</span> CabinetLayout({ children }) {
+  <span class="hk">const</span> token = <span class="hk">await</span> getToken();
+  <span class="hk">if</span> (!token) redirect(<span class="hs">&#x27;/login&#x27;</span>);
+
+  <span class="hk">return</span> (
+    <span class="ht">&lt;section</span> className=<span class="hs">&quot;py-4&quot;</span>&gt;
+      <span class="ht">&lt;div</span> className=<span class="hs">&quot;container px-5&quot;</span>&gt;
+        <span class="ht">&lt;CabinetNav</span> /&gt;
+        {children}
+      <span class="ht">&lt;/div</span>&gt;
+    <span class="ht">&lt;/section</span>&gt;
+  );
+}</code></pre></div></div>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">У Next.js маршрути задаються папками в app: кожна папка — це частина адреси, а page.js — сама сторінка. layout.js — спільна обгортка. Кабінет я виніс у групу (cabinet): дужки не потрапляють в адресу, а її layout перевіряє токен.</p></div>
+<h3 class="s">3. Динамический маршрут [id]</h3>
+<p class="s">Для карточки договора нельзя делать папку под каждый договор. Поэтому папка называется <code class="ic">[id]</code> в квадратных скобках — это значит «любое значение». Адрес /contracts/6b24f8… откроет эту страницу, а значение придёт в <code class="ic">params</code>. В новой версии Next.js params — это Promise, поэтому пишем <code class="ic">await params</code>.</p>
+<div class="lc"><div class="lc-head s">app/(cabinet)/contracts/[id]/page.js (начало)</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">export</span> <span class="hk">default</span> <span class="hk">async</span> <span class="hk">function</span> ContractPage({ params }) {
+  <span class="hk">const</span> { id } = <span class="hk">await</span> params;
+  <span class="hk">const</span> c = <span class="hk">await</span> apiGet(<span class="hs">&#x27;/contracts/&#x27;</span> + id);
+
+  <span class="hk">return</span> <span class="ht">&lt;h1</span>&gt;Договір №{contractNumber(c._id)}<span class="ht">&lt;/h1</span>&gt;;
+}</code></pre></div></div>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">Для картки договору я зробив динамічний маршрут: папка [id] у квадратних дужках. Значення з адреси приходить у params, і за цим id я беру договір з API.</p></div>
+<h3 class="s">4. Серверный и клиентский компонент</h3>
+<p class="s">По умолчанию <b>все компоненты в app — серверные</b>. Они выполняются на сервере, могут быть <code class="ic">async</code> и прямо внутри делать <code class="ic">await</code> запрос к API. Но в них нельзя useState, useEffect и обработчики onClick — на сервере нет кнопок и нажатий.</p>
+<div class="lc"><div class="lc-head s">Серверный: app/(cabinet)/dashboard/page.js (упрощённо)</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">import</span> { apiGet } <span class="hk">from</span> <span class="hs">&#x27;@/lib/api&#x27;</span>;
+
+<span class="hk">export</span> <span class="hk">default</span> <span class="hk">async</span> <span class="hk">function</span> DashboardPage() {
+  <span class="hk">const</span> [report, clients, items] = <span class="hk">await</span> Promise.all([
+    apiGet(<span class="hs">&#x27;/report/active&#x27;</span>),
+    apiGet(<span class="hs">&#x27;/clients&#x27;</span>),
+    apiGet(<span class="hs">&#x27;/items&#x27;</span>),
+  ]);
+
+  <span class="hk">return</span> (
+    &lt;&gt;
+      <span class="ht">&lt;h1</span>&gt;Зведення<span class="ht">&lt;/h1</span>&gt;
+      <span class="ht">&lt;p</span>&gt;Діючих договорів: {report.count}<span class="ht">&lt;/p</span>&gt;
+      <span class="ht">&lt;p</span>&gt;Клієнтів: {clients.length}<span class="ht">&lt;/p</span>&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div></div>
+<p class="s">Если нужно что-то интерактивное (форма, кнопка), первой строкой файла пишется <code class="ic">&#x27;use client&#x27;</code>. Такой компонент работает в браузере, как обычный React из ЛР9. У меня так сделаны все формы, кнопки «Видалити» и «Повернути річ», меню.</p>
+<div class="lc"><div class="lc-head s">Клиентский: components/ItemForm.js (упрощённо)</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hs">&#x27;use client&#x27;</span>;
+
+<span class="hk">import</span> { useState } <span class="hk">from</span> <span class="hs">&#x27;react&#x27;</span>;
+<span class="hk">import</span> { useRouter } <span class="hk">from</span> <span class="hs">&#x27;next/navigation&#x27;</span>;
+<span class="hk">import</span> { apiSend } <span class="hk">from</span> <span class="hs">&#x27;@/lib/client-api&#x27;</span>;
+
+<span class="hk">export</span> <span class="hk">default</span> <span class="hk">function</span> ItemForm() {
+  <span class="hk">const</span> router = useRouter();
+  <span class="hk">const</span> [form, setForm] = useState({ name: <span class="hs">&#x27;&#x27;</span>, description: <span class="hs">&#x27;&#x27;</span>, appraisedValue: <span class="hs">&#x27;&#x27;</span> });
+
+  <span class="hk">async</span> <span class="hk">function</span> submit(e) {
+    e.preventDefault();
+    <span class="hk">await</span> apiSend(<span class="hs">&#x27;POST&#x27;</span>, <span class="hs">&#x27;/items&#x27;</span>, { ...form, appraisedValue: Number(form.appraisedValue) });
+    setForm({ name: <span class="hs">&#x27;&#x27;</span>, description: <span class="hs">&#x27;&#x27;</span>, appraisedValue: <span class="hs">&#x27;&#x27;</span> });
+    router.refresh();
+  }
+
+  <span class="hk">return</span> <span class="ht">&lt;form</span> onSubmit={submit}&gt;...<span class="ht">&lt;/form</span>&gt;;
+}</code></pre></div></div>
+<p class="s"><b>router.refresh()</b> — ключевая строка. После того как форма отправила данные в API, она просит Next.js заново отрисовать серверную часть страницы. Сервер снова берёт список из API, и новая вещь появляется в таблице. Состояние формы при этом не сбрасывается.</p>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">У Next.js компоненти за замовчуванням серверні: вони можуть бути async і одразу брати дані з API. Форми і кнопки я зробив клієнтськими компонентами з директивою use client, бо їм потрібні useState і onClick. Після зміни даних форма викликає router.refresh(), і сервер заново рендерить сторінку.</p></div>
+<h3 class="s">5. Методичка: getServerSideProps → сейчас: async-компонент</h3>
+<p class="s">В методичке показан старый способ (папка pages): функции <code class="ic">getServerSideProps</code>, <code class="ic">getStaticProps</code> и компонент <code class="ic">Head</code>. Я использовал новый способ (папка app), который в методичке тоже описан как «app directory» из Next.js 13. Преподаватель может спросить — вот одна и та же страница двумя способами.</p>
+<div class="lc"><div class="lc-head s">Старый способ (pages/clients.js), как в методичке</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">import</span> Head <span class="hk">from</span> <span class="hs">&#x27;next/head&#x27;</span>;
+
+<span class="hk">function</span> ClientsPage({ clients }) {
+  <span class="hk">return</span> (
+    &lt;&gt;
+      <span class="ht">&lt;Head</span>&gt;<span class="ht">&lt;title</span>&gt;Клієнти<span class="ht">&lt;/title</span>&gt;<span class="ht">&lt;/Head</span>&gt;
+      {clients.map((c) =&gt; <span class="ht">&lt;p</span> key={c._id}&gt;{c.lastName}<span class="ht">&lt;/p</span>&gt;)}
+    &lt;/&gt;
+  );
+}
+
+<span class="hk">export</span> <span class="hk">async</span> <span class="hk">function</span> getServerSideProps(context) {
+  <span class="hk">const</span> token = context.req.cookies.token;
+  <span class="hk">const</span> res = <span class="hk">await</span> fetch(<span class="hs">&#x27;http://localhost:5001/api/clients&#x27;</span>, {
+    headers: { Authorization: <span class="hs">&#x27;Bearer &#x27;</span> + token },
+  });
+  <span class="hk">const</span> clients = <span class="hk">await</span> res.json();
+  <span class="hk">return</span> { props: { clients } };
+}
+
+<span class="hk">export</span> <span class="hk">default</span> ClientsPage;</code></pre></div></div>
+<div class="lc"><div class="lc-head s">Новый способ (app/(cabinet)/clients/page.js), как у меня</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">export</span> <span class="hk">const</span> metadata = { title: <span class="hs">&#x27;Клієнти&#x27;</span> };
+
+<span class="hk">export</span> <span class="hk">default</span> <span class="hk">async</span> <span class="hk">function</span> ClientsPage() {
+  <span class="hk">const</span> clients = <span class="hk">await</span> apiGet(<span class="hs">&#x27;/clients&#x27;</span>);
+  <span class="hk">return</span> clients.map((c) =&gt; <span class="ht">&lt;p</span> key={c._id}&gt;{c.lastName}<span class="ht">&lt;/p</span>&gt;);
+}</code></pre></div></div>
+<ul class="steps"><li class="s"><code class="ic">getServerSideProps</code> → просто <code class="ic">async</code> компонент страницы, который сам делает <code class="ic">await</code> запрос (данные на каждый запрос).</li><li class="s"><code class="ic">getStaticProps</code> → обычная страница без чтения cookie и без свежих данных, Next.js соберёт её при build.</li><li class="s"><code class="ic">getStaticPaths</code> → <code class="ic">generateStaticParams</code> (у меня не нужен: карточки всегда рендерятся на сервере).</li><li class="s"><code class="ic">&lt;Head&gt;</code> из next/head → объект <code class="ic">metadata</code> или функция <code class="ic">generateMetadata</code>.</li></ul>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">У методичці описаний старий підхід з папкою pages і getServerSideProps. Я використав папку app: там замість getServerSideProps сама сторінка є async-компонентом і робить запит, а замість Head використовується metadata.</p></div>
+<h3 class="s">6. Как сделан вход и запросы к API</h3>
+<p class="s">API из ЛР8 требует токен. В ЛР9 токен лежал в localStorage, но сервер Next.js не видит localStorage браузера. Поэтому здесь токен хранится в <b>cookie</b>: cookie браузер сам отправляет на сервер с каждым запросом, и серверная страница может её прочитать.</p>
+<pre class="diagram s">  Форма входу (клієнтський компонент LoginForm)
+        |  POST /api/auth/login  {username, password}
+        v
+  API ЛР8 повертає { token }
+        |  saveToken(token)  -&gt;  cookie &quot;token&quot; на 1 годину
+        v
+  router.push(&#x27;/dashboard&#x27;)
+        |
+        v
+  Сервер Next.js: layout (cabinet) читає cookie через cookies()
+        |  токен є? -&gt; apiGet(&#x27;/report/active&#x27;) з заголовком Authorization
+        v
+  У браузер приходить готовий HTML із цифрами</pre>
+<div class="lc"><div class="lc-head s">lib/api.js — запрос к API с сервера</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">import</span> { cookies } <span class="hk">from</span> <span class="hs">&#x27;next/headers&#x27;</span>;
+<span class="hk">import</span> { redirect, notFound } <span class="hk">from</span> <span class="hs">&#x27;next/navigation&#x27;</span>;
+
+<span class="hk">const</span> API = process.env.API_URL || <span class="hs">&#x27;http://localhost:5001/api&#x27;</span>;
+
+<span class="hk">export</span> <span class="hk">async</span> <span class="hk">function</span> getToken() {
+  <span class="hk">const</span> cookieStore = <span class="hk">await</span> cookies();
+  <span class="hk">return</span> cookieStore.get(<span class="hs">&#x27;token&#x27;</span>)?.value;
+}
+
+<span class="hk">export</span> <span class="hk">async</span> <span class="hk">function</span> apiGet(path) {
+  <span class="hk">const</span> token = <span class="hk">await</span> getToken();
+  <span class="hk">if</span> (!token) redirect(<span class="hs">&#x27;/login&#x27;</span>);
+
+  <span class="hk">const</span> res = <span class="hk">await</span> fetch(API + path, {
+    headers: { Authorization: <span class="hs">&#x27;Bearer &#x27;</span> + token },
+    cache: <span class="hs">&#x27;no-store&#x27;</span>,
+  });
+
+  <span class="hk">if</span> (res.status === <span class="hn">401</span>) redirect(<span class="hs">&#x27;/login&#x27;</span>);
+  <span class="hk">if</span> (res.status === <span class="hn">404</span> || res.status === <span class="hn">400</span>) notFound();
+  <span class="hk">if</span> (!res.ok) <span class="hk">throw</span> <span class="hk">new</span> Error(<span class="hs">&#x27;API повернув помилку &#x27;</span> + res.status);
+  <span class="hk">return</span> res.json();
+}</code></pre></div></div>
+<p class="s">Разбор: <code class="ic">cookies()</code> читает cookie запроса. Нет токена — <code class="ic">redirect(&#x27;/login&#x27;)</code>. API ответил 401 (токен устарел) — тоже на вход. Нет такой записи — <code class="ic">notFound()</code> покажет страницу 404. <code class="ic">cache: &#x27;no-store&#x27;</code> — не кешировать ответ, данные всегда свежие.</p>
+<div class="lc"><div class="lc-head s">lib/client-api.js — то же из браузера (для форм)</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">export</span> <span class="hk">function</span> saveToken(token) {
+  document.cookie = <span class="hs">&#x27;token=&#x27;</span> + token + <span class="hs">&#x27;; path=/; max-age=3600; samesite=lax&#x27;</span>;
+}
+
+<span class="hk">export</span> <span class="hk">async</span> <span class="hk">function</span> apiSend(method, path, body) {
+  <span class="hk">const</span> res = <span class="hk">await</span> fetch(API + path, {
+    method,
+    headers: { <span class="hs">&#x27;Content-Type&#x27;</span>: <span class="hs">&#x27;application/json&#x27;</span>, Authorization: <span class="hs">&#x27;Bearer &#x27;</span> + getToken() },
+    body: body ? JSON.stringify(body) : <span class="hk">undefined</span>,
+  });
+  <span class="hk">const</span> data = <span class="hk">await</span> res.json().<span class="hk">catch</span>(() =&gt; ({}));
+  <span class="hk">if</span> (!res.ok) <span class="hk">throw</span> <span class="hk">new</span> Error(data.message || data.error || <span class="hs">&#x27;Помилка &#x27;</span> + res.status);
+  <span class="hk">return</span> data;
+}</code></pre></div></div>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">Токен після входу я зберігаю в cookie, бо її бачать і браузер, і сервер Next.js. Серверні сторінки читають cookie через cookies() і роблять запит до API з заголовком Authorization. Якщо токена немає або API повернув 401, спрацьовує redirect на сторінку входу.</p></div>
+<h3 class="s">7. Навигация: Link, useRouter, usePathname</h3>
+<p class="s"><code class="ic">Link</code> — ссылка без перезагрузки страницы (как NavLink в ЛР9). <code class="ic">useRouter</code> даёт <code class="ic">push</code> (перейти на адрес из кода, например после входа) и <code class="ic">refresh</code> (перерисовать серверную часть). <code class="ic">usePathname</code> возвращает текущий адрес — по нему я подсвечиваю активный пункт меню. Все три — только в клиентских компонентах.</p>
+<div class="lc"><div class="lc-head s">components/CabinetNav.js (упрощённо)</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hs">&#x27;use client&#x27;</span>;
+
+<span class="hk">import</span> Link <span class="hk">from</span> <span class="hs">&#x27;next/link&#x27;</span>;
+<span class="hk">import</span> { usePathname, useRouter } <span class="hk">from</span> <span class="hs">&#x27;next/navigation&#x27;</span>;
+
+<span class="hk">export</span> <span class="hk">default</span> <span class="hk">function</span> CabinetNav() {
+  <span class="hk">const</span> pathname = usePathname();
+  <span class="hk">const</span> router = useRouter();
+
+  <span class="hk">function</span> logout() {
+    removeToken();
+    router.push(<span class="hs">&#x27;/login&#x27;</span>);
+    router.refresh();
+  }
+
+  <span class="hk">return</span> (
+    <span class="ht">&lt;ul</span> className=<span class="hs">&quot;nav nav-pills&quot;</span>&gt;
+      <span class="ht">&lt;li</span>&gt;<span class="ht">&lt;Link</span> className={pathname.startsWith(<span class="hs">&#x27;/clients&#x27;</span>) ? <span class="hs">&#x27;nav-link active&#x27;</span> : <span class="hs">&#x27;nav-link&#x27;</span>} href=<span class="hs">&quot;/clients&quot;</span>&gt;Клієнти<span class="ht">&lt;/Link</span>&gt;<span class="ht">&lt;/li</span>&gt;
+      ...
+      <span class="ht">&lt;button</span> onClick={logout}&gt;Вийти<span class="ht">&lt;/button</span>&gt;
+    <span class="ht">&lt;/ul</span>&gt;
+  );
+}</code></pre></div></div>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">Для переходів я використовую компонент Link, а для переходу з коду — useRouter: push після входу чи оформлення договору і refresh після зміни даних. usePathname дає поточну адресу, за нею підсвічується пункт меню.</p></div>
+<h3 class="s">8. Метатеги и заголовки</h3>
+<p class="s">Каждая страница экспортирует объект <code class="ic">metadata</code>. Next.js сам вставит <code class="ic">&lt;title&gt;</code> и <code class="ic">&lt;meta name=&quot;description&quot;&gt;</code> в HTML. В корневом layout задан <b>шаблон</b> заголовка: <code class="ic">%s</code> заменяется на заголовок страницы, получается «Умови позики | Ломбард «Скарбничка»».</p>
+<div class="lc"><div class="lc-head s">app/layout.js</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">export</span> <span class="hk">const</span> metadata = {
+  title: {
+    template: <span class="hs">&#x27;%s | Ломбард «Скарбничка»&#x27;</span>,
+    <span class="hk">default</span>: <span class="hs">&#x27;Ломбард «Скарбничка»&#x27;</span>,
+  },
+  description: <span class="hs">&#x27;Ломбард у Харкові: позики під заставу золота, техніки та годинників за 15 хвилин.&#x27;</span>,
+};</code></pre></div></div>
+<div class="lc"><div class="lc-head s">app/umovy/page.js</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">export</span> <span class="hk">const</span> metadata = {
+  title: <span class="hs">&#x27;Умови позики&#x27;</span>,
+  description: <span class="hs">&#x27;Тарифи ломбарду на 7, 30 і 60 днів: комісія, сума позики, що потрібно мати з собою.&#x27;</span>,
+};</code></pre></div></div>
+<p class="s">Если заголовок зависит от данных (номер договора, имя клиента), вместо объекта пишется функция <code class="ic">generateMetadata</code>: она получает params, делает запрос и возвращает metadata.</p>
+<div class="lc"><div class="lc-head s">app/(cabinet)/contracts/[id]/page.js</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">export</span> <span class="hk">async</span> <span class="hk">function</span> generateMetadata({ params }) {
+  <span class="hk">const</span> { id } = <span class="hk">await</span> params;
+  <span class="hk">const</span> contract = <span class="hk">await</span> apiGet(<span class="hs">&#x27;/contracts/&#x27;</span> + id);
+  <span class="hk">return</span> {
+    title: <span class="hs">&#x27;Договір №&#x27;</span> + contractNumber(contract._id),
+    description: <span class="hs">&#x27;Договір застави: &#x27;</span> + contract.item.name,
+  };
+}</code></pre></div></div>
+<p class="s">Для сравнения — старый способ из методички через компонент Head. В папке app он не работает.</p>
+<div class="lc"><div class="lc-head s">Старый способ (pages)</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">import</span> Head <span class="hk">from</span> <span class="hs">&#x27;next/head&#x27;</span>;
+
+<span class="ht">&lt;Head</span>&gt;
+  <span class="ht">&lt;title</span>&gt;Умови позики | Ломбард<span class="ht">&lt;/title</span>&gt;
+  <span class="ht">&lt;meta</span> name=<span class="hs">&quot;description&quot;</span> content=<span class="hs">&quot;Тарифи ломбарду&quot;</span> /&gt;
+<span class="ht">&lt;/Head</span>&gt;</code></pre></div></div>
+<p class="s">Проверить на защите: открыть страницу, нажать Cmd+Option+U (исходный код) и найти <code class="ic">&lt;title&gt;</code>. Или посмотреть название вкладки браузера.</p>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">Кожна сторінка експортує об’єкт metadata з title і description. У кореневому layout задано шаблон заголовка через template, тому до назви сторінки додається назва ломбарду. Для картки договору заголовок залежить від даних, тому там generateMetadata.</p></div>
+<h3 class="s">9. Оптимизация изображений: next/image</h3>
+<p class="s">Фото с Unsplash большие: главное 2400×3600 и 1,3 МБ. Если вставить его обычным <code class="ic">&lt;img&gt;</code>, браузер скачает все 1,3 МБ, даже если картинка на экране 500 пикселей. Компонент <code class="ic">Image</code> решает это сам.</p>
+<div class="lc"><div class="lc-head s">app/page.js — главное фото</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">import</span> Image <span class="hk">from</span> <span class="hs">&#x27;next/image&#x27;</span>;
+<span class="hk">import</span> hero <span class="hk">from</span> <span class="hs">&#x27;@/public/images/hero.jpg&#x27;</span>;
+
+<span class="ht">&lt;div</span> className=<span class="hs">&quot;hero-photo&quot;</span>&gt;
+  <span class="ht">&lt;Image</span>
+    src={hero}
+    alt=<span class="hs">&quot;Золоті прикраси на срібній таці&quot;</span>
+    fill
+    sizes=<span class="hs">&quot;(min-width: 1400px) 600px, 500px&quot;</span>
+    style={{ objectFit: <span class="hs">&#x27;cover&#x27;</span> }}
+    placeholder=<span class="hs">&quot;blur&quot;</span>
+    preload
+    quality={<span class="hn">75</span>}
+  /&gt;
+<span class="ht">&lt;/div</span>&gt;</code></pre></div></div>
+<ul class="steps"><li class="s"><b>import hero from ...jpg</b> — картинка импортируется как модуль, Next.js сам узнаёт её ширину и высоту и делает маленькую размытую копию.</li><li class="s"><b>fill</b> — картинка заполняет родительский блок (у блока задано соотношение сторон 3:2).</li><li class="s"><b>sizes</b> — подсказка браузеру, какой ширины картинка будет на экране; по ней он выбирает нужный размер из srcset.</li><li class="s"><b>placeholder="blur"</b> — пока фото грузится, видна размытая копия, а не пустое место.</li><li class="s"><b>preload</b> — главное фото начинает грузиться сразу (раньше этот параметр назывался priority).</li><li class="s"><b>quality</b> — качество сжатия; разрешённые значения перечислены в next.config.mjs.</li></ul>
+<div class="lc"><div class="lc-head s">next.config.mjs</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">const</span> nextConfig = {
+  images: {
+    qualities: [<span class="hn">60</span>, <span class="hn">75</span>],
+  },
+};
+
+<span class="hk">export</span> <span class="hk">default</span> nextConfig;</code></pre></div></div>
+<p class="s">Что получается в HTML: Next.js сам делает набор размеров (srcset), а картинки отдаёт через свой адрес <code class="ic">/_next/image</code>, который на лету сжимает фото и переводит в формат WebP. Итог: вместо 1,3 МБ браузер получает 60 КБ, фото браслета вместо 0,9 МБ — 11 КБ.</p>
+<div class="lc"><div class="lc-head s">Что Next.js вставил в страницу (сокращено)</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="ht">&lt;img</span> alt=<span class="hs">&quot;Золоті прикраси на срібній таці&quot;</span>
+     sizes=<span class="hs">&quot;(min-width: 1400px) 600px, 500px&quot;</span>
+     srcset=&quot;/_next/image?url=/_next/static/media/hero.3lge6i.jpg&amp;w=<span class="hn">384</span>&amp;q=<span class="hn">75</span> 384w,
+             /_next/image?url=/_next/static/media/hero.3lge6i.jpg&amp;w=<span class="hn">640</span>&amp;q=<span class="hn">75</span> 640w,
+             /_next/image?url=/_next/static/media/hero.3lge6i.jpg&amp;w=<span class="hn">750</span>&amp;q=<span class="hn">75</span> 750w, ...&quot;
+     style=<span class="hs">&quot;...background-image:url(data:image/svg+xml;...)&quot;</span>&gt;</code></pre></div></div>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">Усі фото виводяться через компонент Image з next/image. Він сам робить кілька розмірів картинки, стискає її і віддає у форматі WebP, а поки фото вантажиться, показує розмиту копію. Головне фото важило 1,3 МБ, а в браузер приходить 60 КБ.</p></div>
+<h3 class="s">10. Как шаблон превратился в Next.js</h3>
+<p class="s">Шаблон — это обычные HTML-файлы и один CSS (Bootstrap). CSS я подключил как есть (<code class="ic">app/styles.css</code>), а HTML переписал в JSX. JSX похож на HTML, но есть отличия — их стоит знать.</p>
+<div class="lc"><div class="lc-head s">Было в шаблоне (HTML)</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="ht">&lt;a</span> <span class="hk">class</span>=<span class="hs">&quot;navbar-brand&quot;</span> href=<span class="hs">&quot;index.html&quot;</span>&gt;Start Bootstrap<span class="ht">&lt;/a</span>&gt;
+<span class="ht">&lt;label</span> for=<span class="hs">&quot;name&quot;</span>&gt;Full name<span class="ht">&lt;/label</span>&gt;
+<span class="ht">&lt;img</span> <span class="hk">class</span>=<span class="hs">&quot;img-fluid rounded-3&quot;</span> src=<span class="hs">&quot;https://dummyimage.com/600x400&quot;</span> alt=<span class="hs">&quot;...&quot;</span>&gt;
+<span class="ht">&lt;div</span> <span class="hk">class</span>=<span class="hs">&quot;feature&quot;</span> style=<span class="hs">&quot;height: 10rem&quot;</span>&gt;<span class="ht">&lt;i</span> <span class="hk">class</span>=<span class="hs">&quot;bi bi-collection&quot;</span>&gt;<span class="ht">&lt;/i</span>&gt;<span class="ht">&lt;/div</span>&gt;</code></pre></div></div>
+<div class="lc"><div class="lc-head s">Стало в проекте (JSX)</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="ht">&lt;Link</span> className=<span class="hs">&quot;navbar-brand&quot;</span> href=<span class="hs">&quot;/&quot;</span>&gt;Скарбничка<span class="ht">&lt;/Link</span>&gt;
+<span class="ht">&lt;label</span> htmlFor=<span class="hs">&quot;name&quot;</span>&gt;Ім’я<span class="ht">&lt;/label</span>&gt;
+<span class="ht">&lt;Image</span> className=<span class="hs">&quot;rounded-3&quot;</span> src={hero} alt=<span class="hs">&quot;Золоті прикраси&quot;</span> /&gt;
+<span class="ht">&lt;div</span> className=<span class="hs">&quot;feature&quot;</span> style={{ height: <span class="hs">&#x27;10rem&#x27;</span> }}&gt;<span class="ht">&lt;i</span> className=<span class="hs">&quot;bi bi-gem&quot;</span>&gt;<span class="ht">&lt;/i</span>&gt;<span class="ht">&lt;/div</span>&gt;</code></pre></div></div>
+<ul class="steps"><li class="s"><code class="ic">class</code> → <code class="ic">className</code> (слово class занято в JavaScript).</li><li class="s"><code class="ic">for</code> у label → <code class="ic">htmlFor</code>.</li><li class="s"><code class="ic">style=&quot;height: 10rem&quot;</code> → объект <code class="ic">style={{ height: &#x27;10rem&#x27; }}</code>.</li><li class="s">Одиночные теги закрываются: <code class="ic">&lt;img /&gt;</code>, <code class="ic">&lt;br /&gt;</code>, <code class="ic">&lt;input /&gt;</code>.</li><li class="s"><code class="ic">&lt;a href&gt;</code> внутри сайта → <code class="ic">&lt;Link href&gt;</code>, <code class="ic">&lt;img&gt;</code> → <code class="ic">&lt;Image&gt;</code>.</li><li class="s">Повторяющиеся блоки (карточки, тарифы) → массив данных и <code class="ic">.map()</code>.</li><li class="s">Скрипт Bootstrap для меню на телефоне не подключал: раскрытие меню сделано через useState в компоненте Navbar.</li></ul>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">Шаблон Modern Business — це HTML і CSS на Bootstrap. CSS я підключив як є, а HTML переписав у JSX: class став className, for став htmlFor, style став об’єктом, посилання я замінив на Link, картинки на Image, а однакові картки виводжу через map.</p></div>
+<h3 class="s">11. Специальные файлы: loading, error, not-found</h3>
+<p class="s">Next.js сам ищет файлы с этими именами в папке маршрута. <b>loading.js</b> показывается, пока серверная страница ждёт API. <b>error.js</b> показывается, если при рендере случилась ошибка (например, API выключен); он обязательно клиентский и получает функцию <code class="ic">reset</code> для повторной попытки. <b>not-found.js</b> — своя страница 404, её показывает вызов <code class="ic">notFound()</code>.</p>
+<div class="lc"><div class="lc-head s">app/(cabinet)/loading.js</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">export</span> <span class="hk">default</span> <span class="hk">function</span> Loading() {
+  <span class="hk">return</span> <span class="ht">&lt;div</span> className=<span class="hs">&quot;spinner-border text-primary&quot;</span> role=<span class="hs">&quot;status&quot;</span>&gt;<span class="ht">&lt;/div</span>&gt;;
+}</code></pre></div></div>
+<div class="lc"><div class="lc-head s">app/(cabinet)/error.js</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hs">&#x27;use client&#x27;</span>;
+
+<span class="hk">export</span> <span class="hk">default</span> <span class="hk">function</span> Error({ error, reset }) {
+  <span class="hk">return</span> (
+    <span class="ht">&lt;div</span> className=<span class="hs">&quot;alert alert-danger&quot;</span>&gt;
+      <span class="ht">&lt;p</span>&gt;Не вдалося отримати дані. {error.message}<span class="ht">&lt;/p</span>&gt;
+      <span class="ht">&lt;button</span> onClick={() =&gt; reset()}&gt;Спробувати ще раз<span class="ht">&lt;/button</span>&gt;
+    <span class="ht">&lt;/div</span>&gt;
+  );
+}</code></pre></div></div>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">Для кабінету я додав спеціальні файли: loading.js показує індикатор, поки сторінка чекає API, error.js показує помилку з кнопкою «Спробувати ще раз», а not-found.js — це сторінка 404, яку викликає notFound(), якщо договір не знайдено.</p></div>
+<h3 class="s">12. Почему выключен cacheComponents</h3>
+<p class="s">create-next-app в новой версии Next.js сам включил режим <code class="ic">cacheComponents</code>. В нём каждый компонент, который читает cookie, обязательно нужно оборачивать в <code class="ic">&lt;Suspense&gt;</code>, иначе сборка падает. Для лабораторной это лишняя сложность, поэтому я убрал эти строки из next.config.mjs и оставил обычную схему, описанную в методичке.</p>
+<div class="lc"><div class="lc-head s">Было в next.config.mjs после создания проекта</div><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code><span class="hk">const</span> nextConfig = {
+  cacheComponents: <span class="hk">true</span>,
+  partialPrefetching: <span class="hk">true</span>,
+};</code></pre></div></div>
+<div class="say"><div class="say-head">Скажи на защите</div><p class="s">Нова версія Next.js за замовчуванням вмикає cacheComponents, де читання cookie треба загортати в Suspense. Для лабораторної я його вимкнув і залишив звичайну схему рендерингу, як у методичці.</p></div></div>
+<div class="panel" data-tab="how" role="tabpanel"><ul><li class="s"><b>app/layout.js</b> — общий макет: стили шаблона, иконки Bootstrap, меню Navbar, подвал, шаблон заголовков metadata.</li><li class="s"><b>app/page.js</b> — главная из шаблона: заголовок с фото, преимущества, отзыв, карточки «Що ми приймаємо» (next/image).</li><li class="s"><b>app/umovy/page.js</b> — тарифы (7, 30, 60 дней) из страницы pricing шаблона.</li><li class="s"><b>app/login/page.js + components/LoginForm.js</b> — вход: запрос к API, токен в cookie, переход в кабинет.</li><li class="s"><b>app/(cabinet)/layout.js</b> — проверяет токен, рисует меню кабинета (CabinetNav).</li><li class="s"><b>dashboard, clients, clients/[id], items, contracts, contracts/[id]</b> — серверные страницы, берут данные через apiGet.</li><li class="s"><b>components/</b> — клиентские: ClientForm (добавить и изменить), ItemForm, ContractForm, DeleteButton (с подтверждением «Точно?»), ReturnButton, Navbar, CabinetNav.</li><li class="s"><b>lib/api.js</b> — запросы с сервера (cookies, redirect, notFound); <b>lib/client-api.js</b> — запросы из браузера; <b>lib/format.js</b> — деньги, даты, номер договора, выбор фото по названию вещи.</li><li class="s"><b>loading.js, error.js, not-found.js</b> — загрузка, ошибка, 404.</li><li class="s"><b>public/images</b> — 6 фото с Unsplash; <b>next.config.mjs</b> — разрешённое качество картинок.</li></ul></div>
+<div class="panel" data-tab="terms" role="tabpanel"><ul><li class="s"><b>Next.js</b> — фреймворк на основе React: серверный рендеринг, маршруты-папки, metadata, оптимизация картинок.</li><li class="s"><b>App Router (папка app)</b> — новый способ маршрутов с Next.js 13; старый — папка pages.</li><li class="s"><b>SSR</b> — рендеринг на сервере при каждом запросе.</li><li class="s"><b>SSG</b> — страница собирается заранее при build.</li><li class="s"><b>Серверный компонент</b> — выполняется на сервере, может быть async, без useState и onClick.</li><li class="s"><b>Клиентский компонент</b> — файл с 'use client', работает в браузере.</li><li class="s"><b>layout.js / page.js</b> — общий макет / сама страница.</li><li class="s"><b>Динамический маршрут [id]</b> — часть адреса как параметр.</li><li class="s"><b>Группа маршрутов (cabinet)</b> — папка в скобках, не попадает в адрес.</li><li class="s"><b>metadata, generateMetadata</b> — title и description страницы.</li><li class="s"><b>next/image</b> — компонент картинки с автоматическим сжатием, srcset, WebP и lazy loading.</li><li class="s"><b>SEO</b> — оптимизация для поисковиков; помогают SSR и метатеги.</li><li class="s"><b>cookie</b> — маленькие данные, которые браузер хранит и сам отправляет на сервер.</li></ul></div>
+<div class="panel" data-tab="show" role="tabpanel"><ol><li class="s">Запустите базу, API и сайт (вкладка «Команди»), откройте http://localhost:3000.</li><li class="s">Покажите главную (шаблон, фото) и страницу «Умови»; обратите внимание на название вкладки браузера.</li><li class="s">Нажмите «Кабінет» без входа — откроется страница входа. Войдите.</li><li class="s">Пройдите сводку, клиентов (добавьте клиента, откройте его карточку и поменяйте данные), вещи с фото.</li><li class="s">Оформите договор — откроется его карточка; нажмите кнопку возврата вещи.</li><li class="s">Откройте несуществующий адрес, например /contracts/123, — своя страница 404.</li><li class="s">Покажите исходный код страницы (Cmd+Option+U): &lt;title&gt; и &lt;meta name=&quot;description&quot;&gt;.</li><li class="s">В DevTools → Network → Img видно, что картинки приходят через /_next/image в формате webp и весят десятки КБ.</li><li class="s">Покажите в терминале npm run build: какие страницы статичные (○), какие на сервере (ƒ).</li></ol></div>
+<div class="panel" data-tab="ask" role="tabpanel"><div class="qa-bar"><span class="muted">Вопросов: 15. Нажмите на вопрос, чтобы увидеть ответ.</span><button class="btn all-answers" type="button" data-state="hidden">Показать все ответы</button></div><div class="qa-list">
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке Next.js і чим він відрізняється від React?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Фреймворк на основе React. Добавляет рендеринг на сервере и статическую генерацию, маршруты через папки, metadata для SEO, оптимизацию картинок, сборку для продакшена.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке SSR і SSG?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">SSR — страница рендерится на сервере при каждом запросе (мой кабинет). SSG — собирается один раз при build и отдаётся готовой (главная, условия).</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як у Next.js задаються маршрути?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Папками внутри app. Папка — часть адреса, page.js — страница, layout.js — общая обёртка.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке динамічний маршрут?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Папка в квадратных скобках, например [id]. Значение из адреса приходит в params, и по нему берутся данные.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що робить директива &#x27;use client&#x27;?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Делает компонент клиентским: он выполняется в браузере и может использовать useState, useEffect, onClick.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чому сторінки кабінету рендеряться на сервері?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Они читают cookie с токеном и берут свежие данные из API на каждый запрос, поэтому их нельзя собрать заранее.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Де зберігається токен і чому не в localStorage?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">В cookie. localStorage видит только браузер, а cookie приходит и на сервер Next.js, поэтому серверные страницы могут сделать запрос к API с токеном.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що робить router.refresh()?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Просит заново отрисовать серверные компоненты текущей страницы. Используется после добавления, удаления и возврата.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як задаються метатеги?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Экспортом metadata (title, description) в page.js или layout.js. Для страниц с данными — функция generateMetadata. В layout задан template заголовка.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Як працює оптимізація зображень?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Компонент Image сам делает srcset разных размеров, сжимает и отдаёт в WebP через /_next/image, грузит лениво и показывает размытую заглушку. Фото 1,3 МБ превращается в 60 КБ.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке layout.js?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Общий макет для всех страниц в папке: меню, подвал. При переходах не перерисовывается.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Що таке loading.js, error.js, not-found.js?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Спецфайлы: индикатор загрузки, страница ошибки с кнопкой повтора, своя страница 404.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Де взяли шаблон?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Modern Business от Start Bootstrap, лицензия MIT. free-css.com из методички не открывался, а в задании он дан как пример.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чим getServerSideProps відрізняється від вашого підходу?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">Это старый способ в папке pages. В папке app страница сама async и делает запрос, отдельная функция не нужна.</p></div></div></div>
+<div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Яка різниця між npm run dev і npm start?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">dev — режим разработки с автообновлением. start — запуск собранной версии после npm run build, быстрее, как на реальном сервере.</p></div></div></div>
+</div></div>
+<div class="panel" data-tab="cmd" role="tabpanel"><div class="note"><p class="s">Команды копируются кнопкой и вставляются в терминал. Пути с пробелами и кириллицей уже в кавычках, не убирайте их.</p></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">1. Запустить базу MongoDB</h4></div><p class="cmd-desc s">Отдельное окно терминала.</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>mongod --port 27018 --dbpath ~/lombard-db</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">2. Запустить API из ЛР8</h4></div><p class="cmd-desc s">Второе окно.</p><p class="cmd-desc s">Без cd (если терминал уже в этой папке)</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>npm start</code></pre></div><p class="cmd-desc s">С cd (из любого места)</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR08/lombard-api &amp;&amp; npm start</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">3. Запустить сайт ЛР10 (разработка)</h4></div><p class="cmd-desc s">Третье окно. Откройте http://localhost:3000. Логин и пароль — в файле «Как_запустить_ЛР9_и_ЛР10.txt».</p><p class="cmd-desc s">Без cd (если терминал уже в этой папке)</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>npm run dev</code></pre></div><p class="cmd-desc s">С cd (из любого места)</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR10/lombard-next &amp;&amp; npm run dev</code></pre></div></div>
+<div class="cmd"><div class="cmd-head"><h4 class="s">Собрать и запустить как на сервере</h4></div><p class="cmd-desc s">Показывает таблицу страниц ○ и ƒ, потом запускает готовую сборку.</p><p class="cmd-desc s">Без cd (если терминал уже в этой папке)</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>npm run build &amp;&amp; npm start</code></pre></div><p class="cmd-desc s">С cd (из любого места)</p><div class="code-box"><button class="copy" type="button">Копировать</button><pre class="code s"><code>cd ~/Documents/Study/Semester_7/&quot;Людино-машинна взаємодія (Кондратюк, Щуцький)&quot;/Labs/ЛМВ_LR10/lombard-next &amp;&amp; npm run build &amp;&amp; npm start</code></pre></div></div></div>
 </section>
 <section class="page" id="p-faq" data-page="faq" hidden><h1 class="s">Часті питання</h1><div class="panel active" data-tab="main"><div class="qa-bar"><span class="muted">Вопросов: 7. Нажмите на вопрос, чтобы увидеть ответ.</span><button class="btn all-answers" type="button" data-state="hidden">Показать все ответы</button></div><div class="qa-list">
 <div class="qa"><button class="q" type="button" aria-expanded="false"><span class="q-text s">Чим ES5 відрізняється від ES6?</span><span class="chev" aria-hidden="true"></span></button><div class="a-wrap"><div class="a-in"><p class="a-text s">ES5 — функции-конструкторы, prototype и var. ES6 — классы, let и const, стрелочные функции, шаблонные строки.</p></div></div></div>
